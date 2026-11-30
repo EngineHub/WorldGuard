@@ -1,0 +1,453 @@
+# ==========================================================================
+#  WorldGuard — сообщения плагина
+# ==========================================================================
+#
+#  Поддерживаемые форматы цветов:
+#    &c, &l, &o ...              — классические цветовые коды (Legacy ampersand)
+#    &#ffaa00                    — HEX-цвет
+#    &x&f&f&a&a&0&0              — HEX-цвет в формате Spigot
+#    §c, §x§f§f§a§a§0§0          — уже готовые legacy-коды
+#
+#  Плейсхолдеры указываются в {фигурных скобках}, например {player}.
+#  Плейсхолдер {prefix} берётся из секции prefix ниже.
+#
+#  После изменения файла выполните /wg reload.
+#  Английская версия сообщений находится в messages.yml.
+#
+# ==========================================================================
+
+language: ru
+prefix: "&8[&6WorldGuard&8]&r "
+
+general:
+  no-permission: "{prefix}&cУ вас нет прав на это действие."
+  player-only: "{prefix}&cЭта команда доступна только игроку."
+  player-expected: "{prefix}&cОжидался игрок."
+  no-players: "{prefix}&cИгроки по запросу не найдены."
+  multiple-players: "{prefix}&cНайдено несколько игроков! Используйте @<ник> для точного совпадения."
+  number-expected: "{prefix}&cОжидалось число, а получена строка \"{input}\"."
+  number-expected-string: "{prefix}&cОжидалось число, а получена строка."
+
+command:
+  usage: "{prefix}&cИспользование: {usage}"
+  error: "{prefix}&c{error}"
+
+worldguard:
+  version:
+    lines:
+      - "{prefix}&6WorldGuard &7{version}"
+      - "&7https://github.com/EngineHub/WorldGuard"
+    platforms: "&7----------- Платформы -----------"
+    platform: "&7* {platform} ({platform_version})"
+  reload:
+    pending-tasks: "{prefix}&cСейчас есть активные задачи. Сначала проверьте их через /wg running."
+    success: "{prefix}&aКонфигурация WorldGuard и messages.yml перезагружены."
+    error: "{prefix}&cОшибка при перезагрузке: {error}"
+  report:
+    written: "{prefix}&aОтчёт WorldGuard записан в {file}"
+    failed: "{prefix}&cНе удалось записать отчёт: {error}"
+  profile:
+    min-minutes: "{prefix}&cПрофилирование должно длиться не менее 1 минуты."
+    max-minutes: "{prefix}&cМаксимальная длительность профилирования — 10 минут."
+    interval: "{prefix}&cИнтервал должен быть от 1 до 100 мс."
+    low-interval: "{prefix}&eПримечание: низкий интервал может замедлить сервер."
+    in-progress: "{prefix}&cПрофилирование уже запущено! Используйте /wg stopprofile."
+    started: "{prefix}&dЗапущено профилирование CPU. Результаты будут через {minutes} мин.\n&7Отменить: &b/wg stopprofile"
+    task-name: "Профилирование CPU: {minutes} мин."
+    written: "{prefix}&aДанные профилирования записаны в {file}"
+    write-failed: "{prefix}&cНе удалось записать данные профилирования: {error}"
+    cancelled: "{prefix}&eПрофилирование CPU отменено."
+    none: "{prefix}&cПрофилирование CPU сейчас не запущено."
+  flushstates:
+    all: "{prefix}&aВсе состояния сброшены."
+    player: "{prefix}&aСостояния игрока \"{player}\" сброшены."
+  running:
+    none: "{prefix}&eАктивных задач нет."
+    title: "Запущенные задачи"
+    note: "&7Некоторые задачи могут ожидать запуска."
+
+commands:
+  god:
+    self-enabled: "{prefix}&aРежим бога включён! Используйте /ungod, чтобы выключить."
+    enabled-by: "{prefix}&aРежим бога включил {sender}."
+    others-enabled: "{prefix}&aИгроки получили режим бога."
+    self-disabled: "{prefix}&eРежим бога выключен."
+    disabled-by: "{prefix}&eРежим бога выключил {sender}."
+    others-disabled: "{prefix}&eИгроки больше не имеют режима бога."
+  heal:
+    self: "{prefix}&aВы исцелены!"
+    by: "{prefix}&aВас исцелил {sender}."
+    others: "{prefix}&aИгроки исцелены."
+  slay:
+    self: "{prefix}&cВы убиты!"
+    by: "{prefix}&cВас убил {sender}."
+    others: "{prefix}&cИгроки убиты."
+  locate:
+    spawn: "{prefix}&aКомпас сброшен на спавн."
+    target: "{prefix}&aКомпас указывает на игрока {player}."
+  stack:
+    success: "{prefix}&aПредметы уплотнены в стаки!"
+  fire:
+    disabled-broadcast: "{prefix}&eРаспространение огня отключено в мире '{world}' игроком {sender}."
+    already-disabled: "{prefix}&eРаспространение огня уже отключено."
+    enabled-broadcast: "{prefix}&eРаспространение огня включено в мире '{world}' игроком {sender}."
+    already-enabled: "{prefix}&eРаспространение огня уже включено."
+  halt:
+    status-allowed: "{prefix}&aИнтенсивная активность сервера разрешена."
+    status-disallowed: "{prefix}&cИнтенсивная активность сервера запрещена."
+    confirm: "{prefix}&cЭта команда &lНАВСЕГДА&r&c удалит ВСЕХ животных во ВСЕХ загруженных чанках ВСЕХ миров.\n&cВведите &e{command}&c для подтверждения."
+    halted-console: "{prefix}&cИнтенсивная активность сервера остановлена."
+    halted-broadcast: "{prefix}&cИнтенсивная активность сервера остановлена игроком {sender}."
+    halted-silent: "{prefix}&c(Тихо) Интенсивная активность сервера остановлена игроком {sender}."
+    entities-removed: "{prefix}&eАвтоматически удалено {count} сущностей (>10) из мира {world}."
+    allowed-broadcast: "{prefix}&aИнтенсивная активность сервера снова разрешена."
+    allowed-console: "{prefix}&aИнтенсивная активность сервера снова разрешена."
+    allowed-silent: "{prefix}&a(Тихо) Интенсивная активность сервера снова разрешена."
+  region:
+    world:
+      required: "{prefix}&cУкажите мир: -{flag} <имя_мира>."
+    world-override: "{prefix}&7Используется //world override: {world}"
+    id:
+      invalid: "{prefix}&cНазвание региона '{id}' содержит недопустимые символы."
+      global-not-allowed: "{prefix}&cИзвините, здесь нельзя использовать __global__."
+    not-found: "{prefix}&cРегион с названием '{id}' не найден."
+    standing:
+      global: "{prefix}&7Вы не находитесь ни в одном регионе. Используется глобальный регион этого мира."
+      none: "{prefix}&cВы не находитесь в регионе. Укажите ID, чтобы выбрать конкретный регион."
+      multiple-title: "&6Текущие регионы: "
+      multiple-hover: "&eНажмите, чтобы выбрать этот регион"
+      multiple-hidden: "&7, и ещё скрытых регионов: {count}"
+      multiple-hidden-only: "&7Скрытых регионов: {count}"
+      multiple: "{prefix}&cВы находитесь в нескольких регионах. Выберите один."
+    selection:
+      missing: "{prefix}&cСначала выделите область! Используйте WorldEdit (см. https://worldedit.enginehub.org/en/latest/usage/regions/selections/)."
+    name:
+      exists: "{prefix}&cРегион с таким названием уже существует. Выберите другое имя.{redefine_hint}"
+      exists-redefine-hint: " &7Чтобы изменить форму, используйте /region redefine {id}."
+    disabled: "{prefix}&cПоддержка регионов отключена в этом мире. Включите её в конфигурации WorldGuard и перезапустите сервер."
+    load-failed: "{prefix}&cНе удалось загрузить данные регионов для этого мира. Попросите администратора проверить логи."
+    unsupported-selection: "{prefix}&cДля регионов WorldGuard можно использовать только кубоиды и полигоны."
+    save-failing: "{prefix}&6(Внимание: фоновое сохранение регионов не работает для миров: {worlds}. Изменения теряются. См. логи.)"
+    dimension-warning: "{prefix}&e(Внимание: высота региона — {height} блок(ов).)"
+    new-user-warning: "{prefix}&7(Этот регион ТЕПЕРЬ ЗАЩИЩЁН от изменений другими. Не хотите? Используйте &b/rg flag {region} passthrough allow&7.)"
+    spawn-overlap: "{prefix}&cВнимание! Регион пересекается с защитой спавна ванильного сервера. WorldGuard не может это переопределить; взаимодействовать смогут только операторы."
+    selected: "{prefix}&aРегион выбран как {type}."
+    select-unsupported: "{prefix}&cНельзя выбрать этот регион! Тип '{type}' не поддерживается."
+    define:
+      waiting: "Добавление региона '{region}'"
+      success: "{prefix}&aСоздан новый регион '{region}'."
+      failure: "Не удалось добавить регион '{region}'"
+    redefine:
+      waiting: "Обновление региона '{region}'"
+      progress: "{prefix}&7Подождите... обновление региона '{region}'"
+      success: "{prefix}&aРегион '{region}' обновлён (новая область)."
+      failure: "Не удалось обновить регион '{region}'"
+    claim:
+      too-many: "{prefix}&cВы владеете слишком многими регионами. Удалите один, чтобы создать новый."
+      not-owner: "{prefix}&cЭтот регион уже существует, и вы не его владелец."
+      overlap: "{prefix}&cЭтот регион пересекается с чужим регионом."
+      outside: "{prefix}&cВы можете создавать регионы только внутри существующих регионов, которыми владеете вы или ваша группа."
+      volume-config: "{prefix}&cМаксимальный объём региона в конфигурации слишком велик. Сейчас допускается не более {max}. Обратитесь к администратору."
+      polygon: "{prefix}&cПолигоны пока не поддерживаются командой /rg claim."
+      too-large: "{prefix}&cЭтот регион слишком большой для привата."
+      max-volume: "{prefix}&cМакс. объём: {max}, ваш объём: {volume}"
+      success: "{prefix}&aСоздан новый приват '{region}'."
+    select:
+      specify-name: "{prefix}&cУкажите название региона."
+    info:
+      specify-world: "{prefix}&cУкажите регион: /region info -w <мир> <регион>."
+      task: "Получение информации о регионе"
+      waiting: "{prefix}&7Подождите... получение информации о регионе..."
+      failed: "Не удалось получить информацию о регионе"
+    list:
+      task: "Получение списка регионов"
+      waiting: "{prefix}&7Подождите... получение списка регионов..."
+      failed: "Не удалось получить список регионов"
+    lookup:
+      failed: "{prefix}&cНе удалось получить UUID игрока '{player}'."
+      interrupted: "{prefix}&cЗапрос UUID игрока '{player}' был прерван."
+      not-found: "{prefix}&cИгрок с именем '{player}' не найден."
+    flag:
+      empty-with-value: "{prefix}&cНельзя использовать -e(mpty) вместе со значением флага."
+      no-group: "{prefix}&cУ флага '{flag}' нет группового флага!"
+      set: "{prefix}&aФлаг {flag} региона '{region}' установлен в '{value}'."
+      removed: "{prefix}&eФлаг {flag} удалён из региона '{region}'. (Связанные -g(группы) также удалены.)"
+      group-reset: "{prefix}&eГрупповой флаг для '{flag}' сброшен к значению по умолчанию."
+      group-set: "{prefix}&aГрупповой флаг для '{flag}' установлен."
+      current-prefix: "&7(Текущие флаги: "
+      current-suffix: "&7)"
+      list-task: "Список флагов для неизвестного флага"
+      failed: "Не удалось получить флаги региона"
+      unknown: "&cНеизвестный флаг: {flag}"
+      available: "&7Доступные флаги: "
+      click-set: "&6Нажмите, чтобы установить"
+      or-use: "&dИли используйте команду "
+      warning-build: "{prefix}&cВНИМАНИЕ:&r&c установка этого флага не требуется для защиты.\n&7Он полностью переопределяет стандартную защиту и действует на участников, не-участников, поршни, песок и всё остальное, что может изменять блоки.\n&7Устанавливайте только если уверены. Документация: &bhttps://worldguard.enginehub.org/en/latest/regions/flags/#protection-related"
+      warning-build-url: "https://worldguard.enginehub.org/en/latest/regions/flags/#protection-related"
+      warning-passthrough: "{prefix}&cВНИМАНИЕ:&r&c этот флаг не связан с перемещением между регионами.\n&7Он переопределяет проверки строительства. Если не уверены, см. &bhttps://worldguard.enginehub.org/en/latest/regions/flags/#overrides"
+      warning-passthrough-url: "https://worldguard.enginehub.org/en/latest/regions/flags/#overrides"
+    flags:
+      specify-world: "{prefix}&cУкажите регион: /region flags -w <мир> <регион>."
+      failed: "Не удалось получить флаги региона"
+    priority:
+      set: "{prefix}&aПриоритет региона '{region}' установлен в {priority} (больше — выше)."
+    parent:
+      circular: "&cОй! Если сделать '{parent}' родителем '{child}', возникнет циклическое наследование."
+      current-on: "&7(Текущее наследование для '{parent}':)"
+      current: "&7(Текущее наследование:)"
+      close: "&7)"
+      set: "&dНаследование для региона '{region}' установлено."
+      orphaned: "&e Регион теперь без родителя."
+    remove:
+      both-flags: "{prefix}&cНельзя использовать -u (снять родителя) и -f (удалить дочерние) одновременно."
+      children: "{prefix}&cУ региона '{region}' есть дочерние регионы. Используйте -f, чтобы удалить их, или -u, чтобы снять родителя."
+      waiting: "Удаление региона '{region}' в мире '{world}'"
+      progress: "{prefix}&7Подождите... удаление региона."
+      success: "{prefix}&aУспешно удалено: {regions}."
+      failure: "Не удалось удалить регион"
+    load:
+      no-manager: "{prefix}&cДля мира '{world}' нет менеджера регионов."
+      waiting: "Загрузка данных регионов для '{world}'."
+      progress: "{prefix}&7Подождите... загрузка данных регионов для '{world}'"
+      success: "{prefix}&aДанные регионов для '{world}' загружены."
+      failure: "Не удалось загрузить данные регионов для '{world}'"
+      all-task: "Загрузка регионов для всех миров"
+      all-waiting: "{prefix}&7Подождите... загрузка данных регионов для всех миров..."
+      all-success: "{prefix}&aДанные регионов всех миров успешно загружены."
+      all-failure: "Не удалось загрузить регионы для всех миров"
+    save:
+      no-manager: "{prefix}&cДля мира '{world}' нет менеджера регионов."
+      waiting: "Сохранение данных регионов для '{world}'."
+      progress: "{prefix}&7Подождите... сохранение данных регионов для '{world}'"
+      success: "{prefix}&aДанные регионов для '{world}' сохранены."
+      failure: "Не удалось сохранить данные регионов для '{world}'"
+      all-task: "Сохранение регионов для всех миров"
+      all-waiting: "{prefix}&7Подождите... сохранение данных регионов для всех миров..."
+      all-success: "{prefix}&aДанные регионов всех миров успешно сохранены."
+      all-failure: "Не удалось сохранить регионы для всех миров"
+    migrate:
+      from-invalid: "{prefix}&cЗначение 'from' не является распознанным типом базы данных регионов."
+      to-invalid: "{prefix}&cЗначение 'to' не является распознанным типом базы данных регионов."
+      same: "{prefix}&cНельзя мигрировать между одинаковыми типами баз данных."
+      confirm: "{prefix}&cЭта команда потенциально опасна.\n&cСделайте резервную копию данных и повторите команду с флагом -y."
+      from-unsupported: "{prefix}&cДрайвер 'from' не поддерживается этой версией WorldGuard."
+      to-unsupported: "{prefix}&cДрайвер 'to' не поддерживается этой версией WorldGuard."
+      started: "{prefix}&eВыполняется миграция... это может занять время."
+      complete: "{prefix}&aМиграция завершена! Перенесены только данные. Если вы уже изменили настройки на новый драйвер, WorldGuard использует новые данные. Иначе измените конфигурацию и перезапустите сервер."
+      error: "{prefix}&cОшибка миграции: {error}"
+    migrateuuid:
+      complete: "{prefix}&aМиграция завершена!"
+    teleport:
+      no-spawn: "{prefix}&cУ региона нет точки спавна."
+      no-center: "{prefix}&cУ региона нет центральной точки."
+      center-spectator: "{prefix}&cТелепорт в центр доступен только в режиме наблюдателя."
+      no-teleport: "{prefix}&cУ региона нет точки телепорта."
+      failed: "{prefix}&cНе удалось телепортироваться в регион '{region}'."
+    bypass:
+      allowed-args: "{prefix}&cДопустимые аргументы: on, off"
+      enabled: "{prefix}&aВы снова обходите защиту регионов (при наличии прав)."
+      disabled: "{prefix}&eВы больше не обходите защиту регионов."
+    member:
+      add:
+        waiting: "Добавление участников в регион '{region}' в мире '{world}'"
+        success: "{prefix}&aРегион '{region}' обновлён: добавлены участники."
+        failed: "Не удалось добавить участников"
+      remove:
+        waiting: "Удаление участников из региона '{region}' в мире '{world}'"
+        success: "{prefix}&aРегион '{region}' обновлён: участники удалены."
+        failed: "Не удалось удалить участников"
+      list-required: "{prefix}&cУкажите имена для удаления или используйте -a, чтобы удалить всех."
+      query-names: "{prefix}&7Подождите... запрос имён игроков..."
+    owner:
+      add:
+        waiting: "Добавление владельцев в регион '{region}' в мире '{world}'"
+        success: "{prefix}&aРегион '{region}' обновлён: добавлены владельцы."
+        failed: "Не удалось добавить владельцев"
+      remove:
+        waiting: "Удаление владельцев из региона '{region}' в мире '{world}'"
+        success: "{prefix}&aРегион '{region}' обновлён: владельцы удалены."
+        failed: "Не удалось удалить владельцев"
+      limit: "{prefix}&cВы уже владеете максимально допустимым количеством регионов."
+
+region:
+  printout:
+    title: "Информация о регионе"
+    region-label: "&9Регион: "
+    type-prefix: " &7(тип="
+    priority-prefix: "&7, приоритет="
+    close: "&7)"
+    flags-label: "&9Флаги: "
+    none: "&c(нет)"
+    flags-button: "&a[Флаги]"
+    flags-hover: "&6Нажмите, чтобы установить флаг"
+    set-flag-hover: "&6Нажмите, чтобы установить флаг"
+    info-hover: "&6Нажмите для информации"
+    unlink-button: "&c[X]"
+    unlink-hover: "&6Нажмите, чтобы отвязать родителя"
+    owners-label: "&9Владельцы: "
+    members-label: "&9Участники: "
+    add-button: "&a[Доб]"
+    add-hover: "&6Нажмите, чтобы добавить игрока или группу"
+    remove-button: "&c[Удл]"
+    remove-hover: "&6Нажмите, чтобы удалить игрока или группу"
+    clear-button: "&c[Очист]"
+    clear-hover: "&6Нажмите, чтобы очистить"
+    bounds-label: "&9Границы:"
+    select-hover: "&6Нажмите, чтобы выбрать"
+    teleport-button: "&7[Телепорт]"
+    teleport-hover: "&6Нажмите, чтобы телепортироваться"
+    center-teleport-button: "&7[Телепорт в центр]"
+    center-teleport-hover: "&6Нажмите, чтобы телепортироваться в центр региона"
+    priority-hover: "&6Нажмите, чтобы изменить"
+    parent-prefix: " &7(родитель, приоритет="
+    last-seen-note: "&7Имена со звёздочкой — последние известные и могут быть устаревшими."
+    name-only-hover: "&7Только имя"
+    last-known-hover: "&7Последнее известное имя UUID: &f{uuid}"
+    copy-hover: "&7Нажмите, чтобы скопировать"
+    unresolved-hover: "&7Не удалось определить имя для:"
+    unknown-uuid: "неизвестных UUID: {count}"
+    group-prefix: "&7g:"
+    group-hover: "&7Группы"
+  flags:
+    title: "Флаги региона {region}"
+    third-party: "&bФлаги сторонних плагинов"
+    membership-hover: "&7Этот флаг по умолчанию разрешён участникам и запрещён остальным."
+    passthrough-hover: "&7Этот флаг переопределяет проверки строительства (не перемещение!)."
+    click-unset: "&6Нажмите, чтобы снять"
+    click-set: "&6Нажмите, чтобы установить"
+    click-change: "&6Нажмите, чтобы изменить"
+    click-set-custom: "&6Нажмите, чтобы задать своё значение"
+    danger-hover: "&cУстановка этого флага может иметь неожиданные последствия.\n&cПрочитайте документацию и устанавливайте вручную, если действительно нужно.\n&7(Подсказка: для защиты региона этот флаг устанавливать не нужно!)"
+    inherited-default: "&7Наследуется &nзначение по умолчанию&r&7"
+    inherited: "&7Наследуемое значение"
+    default: "&7&nЗначение по умолчанию&r"
+    current-values: "&7Текущие значения:"
+    default-value: "&7Значение по умолчанию:"
+    current-value: "&7Текущее значение:"
+    unset-location: "локация не задана"
+    unset-string: "строка не задана"
+    unset-number: "число не задано"
+    custom: "[своё]"
+  list:
+    title: "Регионы"
+    title-owner: "Регионы игрока {owner}"
+    owner-hover: "&6Владелец региона"
+    member-hover: "&6Участник региона"
+    info-button: "&7[Инфо]"
+    info-hover: "&6Нажмите для информации"
+    teleport-button: "&7[TP]"
+    teleport-hover: "&6Нажмите, чтобы телепортироваться"
+    teleport-center-button: "&7[TP-Центр]"
+    teleport-center-hover: "&6Нажмите, чтобы телепортироваться в центр"
+
+protection:
+  bypass:
+    enabled-on-join: "{prefix}&5Вы обходите защиту регионов. Переключить: /rg bypass"
+    disabled-on-join: "{prefix}&5Вы не обходите защиту регионов. Переключить: /rg bypass"
+  disembark: "{prefix}&6Не выходите здесь!&7 Вы не сможете забраться обратно."
+  activity-halted: "{prefix}&eИнтенсивная активность сервера ОСТАНОВЛЕНА."
+  fire-disabled: "{prefix}&eРаспространение огня сейчас глобально отключено в этом мире."
+  host-key: "Вы вошли без действительного host key!"
+  infinite-stack:
+    removed: "{prefix}&cБесконечный стак удалён."
+    slot: "{prefix}&cБесконечный стак в слоте #{slot} удалён."
+  op-console-only: "{prefix}&c/op и /deop можно использовать только из консоли (настройка WG)."
+  wand:
+    can-build: "{prefix}&eМожно ли строить? &f{result}"
+    "yes": "&aДа"
+    "no": "&cНет"
+    regions: "{prefix}&eПрименимые регионы: &f{regions}"
+    no-regions: "{prefix}&eWorldGuard: здесь нет определённых регионов!"
+  chest:
+    spot-no-permission: "{prefix}&4Это место предназначено для сундука, на который у вас нет прав."
+    protected: "{prefix}&4Этот сундук защищён."
+    adjacent: "{prefix}&4Вы не владеете соседним сундуком."
+    sign-post: "{prefix}&cТабличка [Lock] должна быть стоячей, а не настенной."
+    owner-line: "{prefix}&cВ первой строке владельца должен быть ваш ник."
+    unsafe-block: "{prefix}&cНа этот блок нельзя безопасно ставить табличку."
+    sign-protected: "{prefix}&eСундук или двойной сундук над табличкой теперь защищён."
+    disabled: "{prefix}&cЗащита сундуков табличками отключена."
+  potions:
+    arrow-disabled: "{prefix}&cСтрелы с эффектом {effect} сейчас запрещены."
+    always-disabled: "{prefix}&cЗелья с эффектом {effect} нельзя бросать, даже с правом обхода, из-за ограничений и включённой строгой блокировки зелий."
+    disabled: "{prefix}&cЗелья с эффектом {effect} сейчас запрещены."
+  what:
+    place-fire: "ставить огонь"
+    use-frostwalker: "использовать ледоход"
+    place-block: "ставить этот блок"
+    use-dynamite: "использовать динамит"
+    break-block: "ломать этот блок"
+    use-that: "использовать это"
+    open-that: "открывать это"
+    take-that: "брать это"
+    sleep: "спать"
+    use-anchors: "использовать якоря возрождения"
+    use-explosives: "использовать взрывчатку"
+    place-vehicles: "ставить транспорт"
+    drop-items: "выбрасывать предметы"
+    drop-xp: "выбрасывать опыт"
+    use-lingering-potions: "использовать туманные зелья"
+    place-things: "ставить объекты"
+    break-vehicles: "ломать транспорт"
+    pick-up-items: "подбирать предметы"
+    break-things: "ломать объекты"
+    change-that: "изменять это"
+    ride-that: "садиться на это"
+    hit-that: "бить это"
+    damage-that: "наносить урон этому"
+    harm-that: "вредить этому"
+    pvp: "PvP"
+    chat: "писать в чат"
+    create-portals: "создавать порталы"
+    use-command: "использовать команду {command}"
+
+debug:
+  ignore-messages: "{prefix}&c(Игнорируйте сообщения, которые могут появиться следом.)"
+  report-console: "{prefix}&7Отчёт выведен в консоль."
+  report-also-console: "{prefix}&7Отчёт также выведен в консоль."
+  player-only: "{prefix}&cЕсли команда используется не в игре, укажите -t, чтобы провести тест от лица указанного игрока."
+  no-block: "{prefix}&cВы не смотрите на блок в пределах досягаемости."
+  no-entity: "{prefix}&cВы не смотрите на сущность в пределах досягаемости."
+  test-break: "{prefix}&bТест РАЗРУШЕНИЯ БЛОКА: &3{target}"
+  test-place: "{prefix}&bТест УСТАНОВКИ БЛОКА: &3{target}"
+  test-interact: "{prefix}&bТест ВЗАИМОДЕЙСТВИЯ С БЛОКОМ: &3{target}"
+  test-damage: "{prefix}&bТест УРОНА СУЩНОСТИ: &3{target}"
+
+matcher:
+  no-normal-world: "{prefix}&cОбычный мир не найден."
+  no-nether-world: "{prefix}&cМир Нижнего мира не найден."
+  no-end-world: "{prefix}&cМир Края не найден."
+  argument-expected-player: "{prefix}&cДля #player требуется аргумент."
+  invalid-identifier: "{prefix}&cНеверный идентификатор '{filter}'."
+  no-world-exact: "{prefix}&cМир с таким точным названием не найден."
+  invalid-group: "{prefix}&cНеверная группа '{filter}'."
+
+blacklist:
+  notify-prefix: "&7WG: "
+  tell-fallback: "{prefix}&cВам нельзя {description} {target}."
+
+flags:
+  default:
+    deny-message: "{prefix}&4&lЭй!&r&7 Извините, но здесь нельзя {what}."
+    entry-deny-message: "{prefix}&4&lЭй!&r&7 Вам нельзя входить в эту область."
+    exit-deny-message: "{prefix}&4&lЭй!&r&7 Вам нельзя покидать эту область."
+    teleport-message: "{prefix}&dВы телепортированы в регион '{id}'."
+  error:
+    boolean: "{prefix}&cОжидалось значение да/нет: {input}"
+    entity-type: "{prefix}&cНеизвестный тип сущности: {input}"
+    enum: "{prefix}&cНеизвестное значение '{input}' в {type}"
+    not-player: "{prefix}&cТребуется игрок."
+    not-number: "{prefix}&cНе число: {input}"
+    game-mode: "{prefix}&cНеизвестный игровой режим: {input}"
+    location-outside: "{prefix}&eВНИМАНИЕ: локация флага вне региона."
+    location-bounds: "{prefix}&cНельзя установить этот флаг за границами региона."
+    location-format: "{prefix}&cОжидалось 'here' или x,y,z."
+    map-format: "{prefix}&cФормат: 'key:value,key1=value1'. Можно использовать ':' или '='."
+    registry: "{prefix}&cНеизвестное значение {registry}: {input}"
+    state: "{prefix}&cОжидалось none/allow/deny, получено '{input}'"
+    timestamp: "{prefix}&cНераспознанный ввод."
+    timestamp-format: "{prefix}&cОжидалось 'now' или дата в формате ISO 8601."
+    uuid: "{prefix}&cНеверный UUID: {input}"
+    vector-format: "{prefix}&cОжидалось 'here' или x,y,z."
+    weather: "{prefix}&cНеизвестный тип погоды: {input}"
+    unknown-plugin: "{prefix}&cПлагин, зарегистрировавший этот флаг, не установлен."

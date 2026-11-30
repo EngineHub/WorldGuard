@@ -23,6 +23,7 @@ import com.sk89q.minecraft.util.commands.CommandException;
 import com.sk89q.worldguard.protection.managers.RegionManager;
 import com.sk89q.worldguard.protection.managers.RemovalStrategy;
 import com.sk89q.worldguard.protection.regions.ProtectedRegion;
+import com.sk89q.worldguard.util.Messages;
 
 import javax.annotation.Nullable;
 import java.util.Set;
@@ -79,9 +80,8 @@ public class RegionRemover implements Callable<Set<ProtectedRegion>> {
             for (ProtectedRegion test : manager.getRegions().values()) {
                 ProtectedRegion parent = test.getParent();
                 if (parent != null && parent.equals(region)) {
-                    throw new CommandException(
-                            "The region '" + region.getId() + "' has child regions. Use -f to force removal of children " +
-                                    "or -u to unset the parent value of these children.");
+                    throw new CommandException(Messages.get(
+                        "commands.region.remove.children", "region", region.getId()));
                 }
             }
 

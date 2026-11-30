@@ -19,6 +19,8 @@
 
 package com.sk89q.worldguard.protection.flags;
 
+import com.sk89q.worldguard.util.Messages;
+
 /**
  * A boolean flag.
  */
@@ -45,7 +47,8 @@ public class BooleanFlag extends Flag<Boolean> {
                 || input.equalsIgnoreCase("0")) {
             return false;
         } else {
-            throw new InvalidFlagFormat("Not a yes/no value: " + input);
+            throw new InvalidFlagFormat(
+                Messages.get("flags.error.boolean", "input", input));
         }
     }
 

@@ -21,12 +21,10 @@ package com.sk89q.worldguard.commands;
 
 import com.sk89q.worldedit.extension.platform.Actor;
 import com.sk89q.worldedit.util.formatting.text.TextComponent;
-import com.sk89q.worldedit.util.formatting.text.serializer.legacy.LegacyComponentSerializer;
+import com.sk89q.worldguard.util.Messages;
 
 import javax.annotation.Nullable;
-import java.util.Arrays;
 import java.util.function.Function;
-import java.util.stream.Collectors;
 
 /**
  * Command-related utility methods.
@@ -77,15 +75,9 @@ public final class CommandUtils {
 
         str = str.replace("`x", "&r");
 
-        // MC classic
-        // FIXME: workaround for https://github.com/KyoriPowered/text/issues/50
-        // remove when fixed upstream and updated in WorldEdit
-        str = Arrays.stream(str.split("\n")).map(line -> {
-            TextComponent comp = LegacyComponentSerializer.INSTANCE.deserialize(line, '&');
-            return LegacyComponentSerializer.INSTANCE.serialize(comp);
-        }).collect(Collectors.joining("\n"));
-
-        return str;
+        // Supports legacy ampersand codes, HEX (&RRGGBB / &x&R&R&G&G&B&B)
+        // and already serialized section codes.
+        return Messages.colorize(str);
     }
 
 

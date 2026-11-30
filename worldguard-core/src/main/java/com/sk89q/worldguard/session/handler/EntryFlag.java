@@ -24,6 +24,7 @@ import com.sk89q.worldedit.world.World;
 import com.sk89q.worldguard.LocalPlayer;
 import com.sk89q.worldguard.commands.CommandUtils;
 import com.sk89q.worldguard.protection.ApplicableRegionSet;
+import com.sk89q.worldguard.util.Messages;
 import com.sk89q.worldguard.protection.flags.Flags;
 import com.sk89q.worldguard.protection.regions.ProtectedRegion;
 import com.sk89q.worldguard.session.MoveType;
@@ -54,6 +55,9 @@ public class EntryFlag extends Handler {
 
         if (!getSession().getManager().hasBypass(player, (World) to.getExtent()) && !allowed && moveType.isCancellable()) {
             String message = toSet.queryValue(player, Flags.ENTRY_DENY_MESSAGE);
+            if (Flags.ENTRY_DENY_MESSAGE.getDefault().equals(message)) {
+                message = Messages.get("flags.default.entry-deny-message");
+            }
             long now = System.currentTimeMillis();
 
             if ((now - lastMessage) > MESSAGE_THRESHOLD && message != null && !message.isEmpty()) {

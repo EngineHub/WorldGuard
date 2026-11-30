@@ -52,6 +52,7 @@ import com.sk89q.worldguard.util.profile.resolver.BukkitPlayerService;
 import com.sk89q.worldguard.util.profile.resolver.CacheForwardingService;
 import com.sk89q.worldguard.util.profile.resolver.CombinedProfileService;
 import com.sk89q.worldguard.util.profile.resolver.HttpRepositoryService;
+import com.sk89q.worldguard.util.Messages;
 import com.sk89q.worldguard.util.profile.resolver.ProfileService;
 import io.papermc.lib.PaperLib;
 import org.bukkit.Bukkit;
@@ -117,7 +118,7 @@ public class BukkitWorldGuardPlatform implements WorldGuardPlatform {
                 player.sendMessage(message);
             }
         }
-        WorldGuard.logger.info(message);
+        WorldGuard.logger.info(Messages.stripColors(message));
     }
 
     @Override

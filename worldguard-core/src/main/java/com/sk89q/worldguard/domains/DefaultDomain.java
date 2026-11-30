@@ -22,6 +22,7 @@ package com.sk89q.worldguard.domains;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
+import com.sk89q.worldguard.util.Messages;
 import com.sk89q.worldguard.util.profile.Profile;
 import com.sk89q.worldguard.util.profile.cache.ProfileCache;
 import com.sk89q.worldedit.util.formatting.text.Component;
@@ -373,13 +374,14 @@ public class DefaultDomain implements Domain, ChangeTracked {
     private Component toGroupsComponent() {
         final TextComponent.Builder builder = TextComponent.builder("");
         for (Iterator<String> it = groupDomain.getGroups().iterator(); it.hasNext(); ) {
-            builder.append(TextComponent.of("g:", TextColor.GRAY))
+            builder.append(Messages.component("region.printout.group-prefix"))
                     .append(TextComponent.of(it.next(), TextColor.GOLD));
             if (it.hasNext()) {
                 builder.append(TextComponent.of(", "));
             }
         }
-        return builder.build().hoverEvent(HoverEvent.of(HoverEvent.Action.SHOW_TEXT, TextComponent.of("Groups")));
+        return builder.build().hoverEvent(HoverEvent.of(HoverEvent.Action.SHOW_TEXT,
+                Messages.component("region.printout.group-hover")));
     }
 
     private Component toPlayersComponent(ProfileCache cache) {
@@ -411,15 +413,21 @@ public class DefaultDomain implements Domain, ChangeTracked {
             final UUID uuid = profileMap.get(name);
             if (uuid == null) {
                 return TextComponent.of(name, TextColor.YELLOW)
-                        .hoverEvent(HoverEvent.of(HoverEvent.Action.SHOW_TEXT, TextComponent.of("Name only", TextColor.GRAY)
-                            .append(TextComponent.newline()).append(TextComponent.of("Click to copy"))))
-                        .clickEvent(ClickEvent.of(ClickEvent.Action.COPY_TO_CLIPBOARD, name));
+                    .hoverEvent(HoverEvent.of(HoverEvent.Action.SHOW_TEXT,
+                        Messages.component("region.printout.name-only-hover")
+                            .append(TextComponent.newline())
+                            .append(Messages.component("region.printout.copy-hover"))))
+                    .clickEvent(
+                        ClickEvent.of(ClickEvent.Action.COPY_TO_CLIPBOARD, name));
             } else {
                 return TextComponent.of(name, TextColor.YELLOW)
-                        .hoverEvent(HoverEvent.of(HoverEvent.Action.SHOW_TEXT, TextComponent.of("Last known name of uuid: ", TextColor.GRAY)
-                            .append(TextComponent.of(uuid.toString(), TextColor.WHITE))
-                            .append(TextComponent.newline()).append(TextComponent.of("Click to copy"))))
-                        .clickEvent(ClickEvent.of(ClickEvent.Action.COPY_TO_CLIPBOARD, uuid.toString()));
+                    .hoverEvent(HoverEvent.of(HoverEvent.Action.SHOW_TEXT,
+                        Messages
+                            .component("region.printout.last-known-hover", "uuid", uuid)
+                            .append(TextComponent.newline())
+                            .append(Messages.component("region.printout.copy-hover"))))
+                    .clickEvent(ClickEvent.of(
+                        ClickEvent.Action.COPY_TO_CLIPBOARD, uuid.toString()));
             }
         }).iterator();
         while (profiles.hasNext()) {
@@ -430,12 +438,17 @@ public class DefaultDomain implements Domain, ChangeTracked {
         }
 
         if (!uuids.isEmpty()) {
-            builder.append(TextComponent.of(uuids.size() + " unknown uuid" + (uuids.size() == 1 ? "" : "s"), TextColor.GRAY)
-                    .hoverEvent(HoverEvent.of(HoverEvent.Action.SHOW_TEXT, TextComponent.of("Unable to resolve the name for:", TextColor.GRAY)
-                        .append(TextComponent.newline())
-                        .append(TextComponent.of(String.join("\n", uuids), TextColor.WHITE))
-                        .append(TextComponent.newline().append(TextComponent.of("Click to copy")))))
-                    .clickEvent(ClickEvent.of(ClickEvent.Action.COPY_TO_CLIPBOARD, String.join(",", uuids))));
+            builder.append(
+                Messages.component("region.printout.unknown-uuid", "count", uuids.size())
+                    .hoverEvent(HoverEvent.of(HoverEvent.Action.SHOW_TEXT,
+                        Messages.component("region.printout.unresolved-hover")
+                            .append(TextComponent.newline())
+                            .append(TextComponent.of(
+                                String.join("\n", uuids), TextColor.WHITE))
+                            .append(TextComponent.newline())
+                            .append(Messages.component("region.printout.copy-hover"))))
+                    .clickEvent(ClickEvent.of(
+                        ClickEvent.Action.COPY_TO_CLIPBOARD, String.join(",", uuids))));
         }
 
 

@@ -1,0 +1,453 @@
+# ==========================================================================
+#  WorldGuard — plugin messages (English)
+# ==========================================================================
+#
+#  Supported color formats:
+#    &c, &l, &o ...              — legacy ampersand codes
+#    &#ffaa00                    — HEX color
+#    &x&f&f&a&a&0&0              — Spigot-style HEX color
+#    §c, §x§f§f§a§a§0§0          — already serialized legacy codes
+#
+#  Placeholders use the {name} syntax, for example {player}.
+#  The {prefix} placeholder is taken from the prefix section below.
+#
+#  After editing this file run /wg reload.
+#  The Russian version is in messages_ru.yml.
+#
+# ==========================================================================
+
+language: en
+prefix: "&8[&6WorldGuard&8]&r "
+
+general:
+  no-permission: "{prefix}&cYou don't have permission to do that."
+  player-only: "{prefix}&cThis command can only be used by a player."
+  player-expected: "{prefix}&cA player is expected."
+  no-players: "{prefix}&cNo players matched query."
+  multiple-players: "{prefix}&cMore than one player found! Use @<name> for exact matching."
+  number-expected: "{prefix}&cNumber expected; string \"{input}\" given."
+  number-expected-string: "{prefix}&cNumber expected; string given."
+
+command:
+  usage: "{prefix}&cUsage: {usage}"
+  error: "{prefix}&c{error}"
+
+worldguard:
+  version:
+    lines:
+      - "{prefix}&6WorldGuard &7{version}"
+      - "&7https://github.com/EngineHub/WorldGuard"
+    platforms: "&7----------- Platforms -----------"
+    platform: "&7* {platform} ({platform_version})"
+  reload:
+    pending-tasks: "{prefix}&cThere are currently pending tasks. Use /wg running to monitor these tasks first."
+    success: "{prefix}&aWorldGuard configuration and messages.yml reloaded."
+    error: "{prefix}&cError while reloading: {error}"
+  report:
+    written: "{prefix}&aWorldGuard report written to {file}"
+    failed: "{prefix}&cFailed to write report: {error}"
+  profile:
+    min-minutes: "{prefix}&cYou must run the profile for at least 1 minute."
+    max-minutes: "{prefix}&cYou can profile for, at maximum, 10 minutes."
+    interval: "{prefix}&cInterval must be between 1 and 100 (in milliseconds)."
+    low-interval: "{prefix}&eNote: A low interval may cause additional slowdown during profiling."
+    in-progress: "{prefix}&cA profile is currently in progress! Please use /wg stopprofile to cancel the current profile."
+    started: "{prefix}&dStarting CPU profiling. Results will be available in {minutes} minutes.\n&7Use &b/wg stopprofile&7 at any time to cancel CPU profiling."
+    task-name: "CPU profiling for {minutes} minutes"
+    written: "{prefix}&aCPU profiling data written to {file}"
+    write-failed: "{prefix}&cFailed to write CPU profiling data: {error}"
+    cancelled: "{prefix}&eThe running CPU profile has been cancelled."
+    none: "{prefix}&cNo CPU profile is currently running."
+  flushstates:
+    all: "{prefix}&aCleared all states."
+    player: "{prefix}&aCleared states for player \"{player}\"."
+  running:
+    none: "{prefix}&eThere are currently no running tasks."
+    title: "Running Tasks"
+    note: "&7Note: Some 'running' tasks may be waiting to start."
+
+commands:
+  god:
+    self-enabled: "{prefix}&aGod mode enabled! Use /ungod to disable."
+    enabled-by: "{prefix}&aGod mode enabled by {sender}."
+    others-enabled: "{prefix}&aPlayers now have god mode."
+    self-disabled: "{prefix}&eGod mode disabled!"
+    disabled-by: "{prefix}&eGod mode disabled by {sender}."
+    others-disabled: "{prefix}&ePlayers no longer have god mode."
+  heal:
+    self: "{prefix}&aHealed!"
+    by: "{prefix}&aHealed by {sender}."
+    others: "{prefix}&aPlayers healed."
+  slay:
+    self: "{prefix}&cSlain!"
+    by: "{prefix}&cSlain by {sender}."
+    others: "{prefix}&cPlayers slain."
+  locate:
+    spawn: "{prefix}&aCompass reset to spawn."
+    target: "{prefix}&aCompass repointed to {player}."
+  stack:
+    success: "{prefix}&aItems compacted into stacks!"
+  fire:
+    disabled-broadcast: "{prefix}&eFire spread has been globally disabled for '{world}' by {sender}."
+    already-disabled: "{prefix}&eFire spread was already globally disabled."
+    enabled-broadcast: "{prefix}&eFire spread has been re-enabled for '{world}' by {sender}."
+    already-enabled: "{prefix}&eFire spread was already globally enabled."
+  halt:
+    status-allowed: "{prefix}&aALL intensive server activity is allowed."
+    status-disallowed: "{prefix}&cALL intensive server activity is not allowed."
+    confirm: "{prefix}&cThis command will &lPERMANENTLY&r&c erase ALL animals in ALL loaded chunks in ALL loaded worlds.\n&cType &e{command}&c to confirm."
+    halted-console: "{prefix}&cALL intensive server activity halted."
+    halted-broadcast: "{prefix}&cALL intensive server activity halted by {sender}."
+    halted-silent: "{prefix}&c(Silent) ALL intensive server activity halted by {sender}."
+    entities-removed: "{prefix}&e{count} entities (>10) auto-removed from {world}."
+    allowed-broadcast: "{prefix}&aALL intensive server activity is now allowed."
+    allowed-console: "{prefix}&aALL intensive server activity is now allowed."
+    allowed-silent: "{prefix}&a(Silent) ALL intensive server activity is now allowed."
+  region:
+    world:
+      required: "{prefix}&cPlease specify the world with -{flag} world_name."
+    world-override: "{prefix}&7Using //world override for region command: {world}"
+    id:
+      invalid: "{prefix}&cThe region name of '{id}' contains characters that are not allowed."
+      global-not-allowed: "{prefix}&cSorry, you can't use __global__ here."
+    not-found: "{prefix}&cNo region could be found with the name of '{id}'."
+    standing:
+      global: "{prefix}&7You're not standing in any regions. Using the global region for this world instead."
+      none: "{prefix}&cYou're not standing in a region. Specify an ID if you want to select a specific region."
+      multiple-title: "&6Current regions: "
+      multiple-hover: "&eClick to pick this region"
+      multiple-hidden: "&7, and {count} hidden regions"
+      multiple-hidden-only: "&7{count} hidden regions"
+      multiple: "{prefix}&cYou're standing in several regions (please pick one)."
+    selection:
+      missing: "{prefix}&cPlease select an area first. Use WorldEdit to make a selection! (see: https://worldedit.enginehub.org/en/latest/usage/regions/selections/)."
+    name:
+      exists: "{prefix}&cA region with that name already exists. Please choose another name.{redefine_hint}"
+      exists-redefine-hint: " &7To change the shape, use /region redefine {id}."
+    disabled: "{prefix}&cRegion support is disabled in the target world. It can be enabled per-world in WorldGuard's configuration files. You may need to restart your server afterwards."
+    load-failed: "{prefix}&cRegion data failed to load for this world. Please ask a server administrator to read the logs to identify the reason."
+    unsupported-selection: "{prefix}&cSorry, you can only use cuboids and polygons for WorldGuard regions."
+    save-failing: "{prefix}&6(Warning: The background saving of region data is failing for these worlds: {worlds}. Your changes are getting lost. See the server log for more information.)"
+    dimension-warning: "{prefix}&e(Warning: The height of the region was {height} block(s).)"
+    new-user-warning: "{prefix}&7(This region is NOW PROTECTED from modification from others. Don't want that? Use &b/rg flag {region} passthrough allow&7.)"
+    spawn-overlap: "{prefix}&cWarning! This region overlaps vanilla's spawn protection. WorldGuard cannot override this, and only server operators will be able to interact with this area."
+    selected: "{prefix}&aRegion selected as {type}."
+    select-unsupported: "{prefix}&cCan't select that region! The region type '{type}' can't be selected."
+    define:
+      waiting: "Adding region '{region}'"
+      success: "{prefix}&aA new region has been made named '{region}'."
+      failure: "Failed to add the region '{region}'"
+    redefine:
+      waiting: "Updating region '{region}'"
+      progress: "{prefix}&7Please wait... updating region '{region}'"
+      success: "{prefix}&aRegion '{region}' has been updated with a new area."
+      failure: "Failed to update the region '{region}'"
+    claim:
+      too-many: "{prefix}&cYou own too many regions, delete one first to claim a new one."
+      not-owner: "{prefix}&cThis region already exists and you don't own it."
+      overlap: "{prefix}&cThis region overlaps with someone else's region."
+      outside: "{prefix}&cYou may only claim regions inside existing regions that you or your group own."
+      volume-config: "{prefix}&cThe maximum claim volume in the configuration is higher than is supported. Currently it must be {max} or smaller. Please contact a server administrator."
+      polygon: "{prefix}&cPolygons are currently not supported for /rg claim."
+      too-large: "{prefix}&cThis region is too large to claim."
+      max-volume: "{prefix}&cMax. volume: {max}, your volume: {volume}"
+      success: "{prefix}&aA new region has been claimed named '{region}'."
+    select:
+      specify-name: "{prefix}&cPlease specify a region name."
+    info:
+      specify-world: "{prefix}&cPlease specify the region with /region info -w world_name region_name."
+      task: "Fetching region info"
+      waiting: "{prefix}&7Please wait... fetching region information..."
+      failed: "Failed to fetch region information"
+    list:
+      task: "Getting region list"
+      waiting: "{prefix}&7Please wait... fetching region list..."
+      failed: "Failed to fetch region list"
+    lookup:
+      failed: "{prefix}&cFailed to look up the UUID of '{player}'."
+      interrupted: "{prefix}&cThe lookup of the UUID of '{player}' was interrupted."
+      not-found: "{prefix}&cA user by the name of '{player}' does not seem to exist."
+    flag:
+      empty-with-value: "{prefix}&cYou cannot use -e(mpty) with a flag value."
+      no-group: "{prefix}&cRegion flag '{flag}' does not have a group flag!"
+      set: "{prefix}&aRegion flag {flag} set on '{region}' to '{value}'."
+      removed: "{prefix}&eRegion flag {flag} removed from '{region}'. (Any -g(roups) were also removed.)"
+      group-reset: "{prefix}&eRegion group flag for '{flag}' reset to default."
+      group-set: "{prefix}&aRegion group flag for '{flag}' set."
+      current-prefix: "&7(Current flags: "
+      current-suffix: "&7)"
+      list-task: "Flag list for invalid flag command"
+      failed: "Failed to get region flags"
+      unknown: "&cUnknown flag specified: {flag}"
+      available: "&7Available flags: "
+      click-set: "&6Click to set"
+      or-use: "&dOr use the command "
+      warning-build: "{prefix}&cWARNING:&r&c Setting this flag is not required for protection.\n&7Setting this flag completely overrides default protection and applies to members, non-members, pistons, sand physics, and everything else that can modify blocks.\n&7Only set this flag if you know what you are doing. Documentation: &bhttps://worldguard.enginehub.org/en/latest/regions/flags/#protection-related"
+      warning-build-url: "https://worldguard.enginehub.org/en/latest/regions/flags/#protection-related"
+      warning-passthrough: "{prefix}&cWARNING:&r&c This flag is unrelated to moving between regions.\n&7It overrides build checks. If you're unsure what this means, see &bhttps://worldguard.enginehub.org/en/latest/regions/flags/#overrides"
+      warning-passthrough-url: "https://worldguard.enginehub.org/en/latest/regions/flags/#overrides"
+    flags:
+      specify-world: "{prefix}&cPlease specify the region with /region flags -w world_name region_name."
+      failed: "Failed to get region flags"
+    priority:
+      set: "{prefix}&aPriority of '{region}' set to {priority} (higher numbers override)."
+    parent:
+      circular: "&cUh oh! Setting '{parent}' to be the parent of '{child}' would cause circular inheritance."
+      current-on: "&7(Current inheritance on '{parent}':)"
+      current: "&7(Current inheritance:)"
+      close: "&7)"
+      set: "&dInheritance set for region '{region}'."
+      orphaned: "&e Region is now orphaned."
+    remove:
+      both-flags: "{prefix}&cYou cannot use both -u (unset parent) and -f (remove children) together."
+      children: "{prefix}&cThe region '{region}' has child regions. Use -f to force removal of children or -u to unset the parent value of these children."
+      waiting: "Removing region '{region}' in '{world}'"
+      progress: "{prefix}&7Please wait... removing region."
+      success: "{prefix}&aSuccessfully removed {regions}."
+      failure: "Failed to remove region"
+    load:
+      no-manager: "{prefix}&cNo region manager exists for world '{world}'."
+      waiting: "Loading region data for '{world}'."
+      progress: "{prefix}&7Please wait... loading region data for '{world}'"
+      success: "{prefix}&aLoaded region data for '{world}'."
+      failure: "Failed to load region data for '{world}'"
+      all-task: "Loading regions for all worlds"
+      all-waiting: "{prefix}&7Please wait... loading region data for all worlds..."
+      all-success: "{prefix}&aSuccessfully loaded the region data for all worlds."
+      all-failure: "Failed to load regions for all worlds"
+    save:
+      no-manager: "{prefix}&cNo region manager exists for world '{world}'."
+      waiting: "Saving region data for '{world}'."
+      progress: "{prefix}&7Please wait... saving region data for '{world}'"
+      success: "{prefix}&aSaving region data for '{world}'."
+      failure: "Failed to save region data for '{world}'"
+      all-task: "Saving regions for all worlds"
+      all-waiting: "{prefix}&7Please wait... saving region data for all worlds..."
+      all-success: "{prefix}&aSuccessfully saved the region data for all worlds."
+      all-failure: "Failed to save regions for all worlds"
+    migrate:
+      from-invalid: "{prefix}&cThe value of 'from' is not a recognized type of region data database."
+      to-invalid: "{prefix}&cThe value of 'to' is not a recognized type of region data database."
+      same: "{prefix}&cIt is not possible to migrate between the same types of region data databases."
+      confirm: "{prefix}&cThis command is potentially dangerous.\n&cPlease ensure you have made a backup of your data, and then re-enter the command with -y tacked on at the end to proceed."
+      from-unsupported: "{prefix}&cThe driver specified as 'from' does not seem to be supported in your version of WorldGuard."
+      to-unsupported: "{prefix}&cThe driver specified as 'to' does not seem to be supported in your version of WorldGuard."
+      started: "{prefix}&eNow performing migration... this may take a while."
+      complete: "{prefix}&aMigration complete! This only migrated the data. If you already changed your settings to use the target driver, then WorldGuard is now using the new data. If not, you have to adjust your configuration to use the new driver and then restart your server."
+      error: "{prefix}&cError encountered while migrating: {error}"
+    migrateuuid:
+      complete: "{prefix}&aMigration complete!"
+    teleport:
+      no-spawn: "{prefix}&cThe region has no spawn point associated."
+      no-center: "{prefix}&cThe region has no center point."
+      center-spectator: "{prefix}&cCenter teleport is only available in Spectator gamemode."
+      no-teleport: "{prefix}&cThe region has no teleport point associated."
+      failed: "{prefix}&cUnable to teleport to region '{region}'."
+    bypass:
+      allowed-args: "{prefix}&cAllowed optional arguments are: on, off"
+      enabled: "{prefix}&aYou are now bypassing region protection (as long as you have permission)."
+      disabled: "{prefix}&eYou are no longer bypassing region protection."
+    member:
+      add:
+        waiting: "Adding members to the region '{region}' on '{world}'"
+        success: "{prefix}&aRegion '{region}' updated with new members."
+        failed: "Failed to add new members"
+      remove:
+        waiting: "Removing members from the region '{region}' on '{world}'"
+        success: "{prefix}&aRegion '{region}' updated with members removed."
+        failed: "Failed to remove members"
+      list-required: "{prefix}&cList some names to remove, or use -a to remove all."
+      query-names: "{prefix}&7Please wait... querying player names..."
+    owner:
+      add:
+        waiting: "Adding owners to the region '{region}' on '{world}'"
+        success: "{prefix}&aRegion '{region}' updated with new owners."
+        failed: "Failed to add new owners"
+      remove:
+        waiting: "Removing owners from the region '{region}' on '{world}'"
+        success: "{prefix}&aRegion '{region}' updated with owners removed."
+        failed: "Failed to remove owners"
+      limit: "{prefix}&cYou already own the maximum allowed amount of regions."
+
+region:
+  printout:
+    title: "Region Info"
+    region-label: "&9Region: "
+    type-prefix: " &7(type="
+    priority-prefix: "&7, priority="
+    close: "&7)"
+    flags-label: "&9Flags: "
+    none: "&c(none)"
+    flags-button: "&a[Flags]"
+    flags-hover: "&6Click to set a flag"
+    set-flag-hover: "&6Click to set flag"
+    info-hover: "&6Click for info"
+    unlink-button: "&c[X]"
+    unlink-hover: "&6Click to unlink parent"
+    owners-label: "&9Owners: "
+    members-label: "&9Members: "
+    add-button: "&a[Add]"
+    add-hover: "&6Click to add a player or group"
+    remove-button: "&c[Rem]"
+    remove-hover: "&6Click to remove a player or group"
+    clear-button: "&c[Clr]"
+    clear-hover: "&6Click to clear"
+    bounds-label: "&9Bounds:"
+    select-hover: "&6Click to select"
+    teleport-button: "&7[Teleport]"
+    teleport-hover: "&6Click to teleport"
+    center-teleport-button: "&7[Center Teleport]"
+    center-teleport-hover: "&6Click to teleport to the center of the region"
+    priority-hover: "&6Click to change"
+    parent-prefix: " &7(parent, priority="
+    last-seen-note: "&7Any names suffixed by * are 'last seen names' and may not be up to date."
+    name-only-hover: "&7Name only"
+    last-known-hover: "&7Last known name of UUID: &f{uuid}"
+    copy-hover: "&7Click to copy"
+    unresolved-hover: "&7Unable to resolve the name for:"
+    unknown-uuid: "unknown UUIDs: {count}"
+    group-prefix: "&7g:"
+    group-hover: "&7Groups"
+  flags:
+    title: "Flags for {region}"
+    third-party: "&bThird-Party Flags"
+    membership-hover: "&7This is a special flag which defaults to allow for members, and deny for non-members."
+    passthrough-hover: "&7This is a special flag which overrides build checks. (Not movement related!)"
+    click-unset: "&6Click to unset"
+    click-set: "&6Click to set"
+    click-change: "&6Click to change"
+    click-set-custom: "&6Click to set custom value"
+    danger-hover: "&cSetting this flag may have unintended consequences.\n&cPlease read the documentation and set this flag manually if you really intend to.\n&7(Hint: You do not need to set this to protect the region!)"
+    inherited-default: "&7Inherited &ndefault&r&7 value"
+    inherited: "&7Inherited value"
+    default: "&7&nDefault&r&7 value"
+    current-values: "&7Current values:"
+    default-value: "&7Default value:"
+    current-value: "&7Current value:"
+    unset-location: "unset location"
+    unset-string: "unset string"
+    unset-number: "unset number"
+    custom: "[custom]"
+  list:
+    title: "Regions"
+    title-owner: "Regions for {owner}"
+    owner-hover: "&6Region Owner"
+    member-hover: "&6Region Member"
+    info-button: "&7[Info]"
+    info-hover: "&6Click for info"
+    teleport-button: "&7[TP]"
+    teleport-hover: "&6Click to teleport"
+    teleport-center-button: "&7[TP-Center]"
+    teleport-center-hover: "&6Click to teleport to the center"
+
+protection:
+  bypass:
+    enabled-on-join: "{prefix}&5You are bypassing region protection. You can toggle this with /rg bypass"
+    disabled-on-join: "{prefix}&5You are not bypassing region protection. You can toggle this with /rg bypass"
+  disembark: "{prefix}&6Don't disembark here!&7 You can't get back on."
+  activity-halted: "{prefix}&eIntensive server activity has been HALTED."
+  fire-disabled: "{prefix}&eFire spread is currently globally disabled for this world."
+  host-key: "You did not join with the valid host key!"
+  infinite-stack:
+    removed: "{prefix}&cInfinite stack removed."
+    slot: "{prefix}&cInfinite stack in slot #{slot} removed."
+  op-console-only: "{prefix}&c/op and /deop can only be used in console (as set by a WG setting)."
+  wand:
+    can-build: "{prefix}&eCan you build? &f{result}"
+    "yes": "&aYes"
+    "no": "&cNo"
+    regions: "{prefix}&eApplicable regions: &f{regions}"
+    no-regions: "{prefix}&eWorldGuard: No defined regions here!"
+  chest:
+    spot-no-permission: "{prefix}&4This spot is for a chest that you don't have permission for."
+    protected: "{prefix}&4This chest is protected."
+    adjacent: "{prefix}&4You do not own the adjacent chest."
+    sign-post: "{prefix}&cThe [Lock] sign must be a sign post, not a wall sign."
+    owner-line: "{prefix}&cThe first owner line must be your name."
+    unsafe-block: "{prefix}&cThat is not a safe block that you're putting this sign on."
+    sign-protected: "{prefix}&eA chest or double chest above is now protected."
+    disabled: "{prefix}&cWorldGuard's sign chest protection is disabled."
+  potions:
+    arrow-disabled: "{prefix}&cSorry, arrows with {effect} are presently disabled."
+    always-disabled: "{prefix}&cSorry, potions with {effect} can't be thrown, even if you have permission to bypass it, due to limitations (and because overly-reliable potion blocking is on)."
+    disabled: "{prefix}&cSorry, potions with {effect} are presently disabled."
+  what:
+    place-fire: "place fire"
+    use-frostwalker: "use frostwalker"
+    place-block: "place that block"
+    use-dynamite: "use dynamite"
+    break-block: "break that block"
+    use-that: "use that"
+    open-that: "open that"
+    take-that: "take that"
+    sleep: "sleep"
+    use-anchors: "use anchors"
+    use-explosives: "use explosives"
+    place-vehicles: "place vehicles"
+    drop-items: "drop items"
+    drop-xp: "drop XP"
+    use-lingering-potions: "use lingering potions"
+    place-things: "place things"
+    break-vehicles: "break vehicles"
+    pick-up-items: "pick up items"
+    break-things: "break things"
+    change-that: "change that"
+    ride-that: "ride that"
+    hit-that: "hit that"
+    damage-that: "damage that"
+    harm-that: "harm that"
+    pvp: "PvP"
+    chat: "chat"
+    create-portals: "create portals"
+    use-command: "use the command {command}"
+
+debug:
+  ignore-messages: "{prefix}&c(Please ignore any messages that may immediately follow.)"
+  report-console: "{prefix}&7The report was printed to console."
+  report-also-console: "{prefix}&7The report was also printed to console."
+  player-only: "{prefix}&cIf this command is not to be used in-game, use -t to run the test from the viewpoint of the given player rather than yourself."
+  no-block: "{prefix}&cNot currently looking at a block that is close enough."
+  no-entity: "{prefix}&cNot currently looking at an entity that is close enough."
+  test-break: "{prefix}&bTesting BLOCK BREAK at &3{target}"
+  test-place: "{prefix}&bTesting BLOCK PLACE at &3{target}"
+  test-interact: "{prefix}&bTesting BLOCK INTERACT at &3{target}"
+  test-damage: "{prefix}&bTesting ENTITY DAMAGE at &3{target}"
+
+matcher:
+  no-normal-world: "{prefix}&cNo normal world found."
+  no-nether-world: "{prefix}&cNo nether world found."
+  no-end-world: "{prefix}&cNo end world found."
+  argument-expected-player: "{prefix}&cArgument expected for #player."
+  invalid-identifier: "{prefix}&cInvalid identifier '{filter}'."
+  no-world-exact: "{prefix}&cNo world by that exact name found."
+  invalid-group: "{prefix}&cInvalid group '{filter}'."
+
+blacklist:
+  notify-prefix: "&7WG: "
+  tell-fallback: "{prefix}&cYou're not allowed to {description} {target}."
+
+flags:
+  default:
+    deny-message: "{prefix}&4&lHey!&r&7 Sorry, but you can't %what% here."
+    entry-deny-message: "{prefix}&4&lHey!&r&7 You are not permitted to enter this area."
+    exit-deny-message: "{prefix}&4&lHey!&r&7 You are not permitted to leave this area."
+    teleport-message: "{prefix}&dTeleported you to the region '{id}'."
+  error:
+    boolean: "{prefix}&cNot a yes/no value: {input}"
+    entity-type: "{prefix}&cUnknown entity type: {input}"
+    enum: "{prefix}&cUnknown value '{input}' in {type}"
+    not-player: "{prefix}&cNot a player."
+    not-number: "{prefix}&cNot a number: {input}"
+    game-mode: "{prefix}&cUnknown game mode: {input}"
+    location-outside: "{prefix}&eWARNING: Flag location is outside of region."
+    location-bounds: "{prefix}&cYou can't set that flag outside of the region boundaries."
+    location-format: "{prefix}&cExpected 'here' or x,y,z."
+    map-format: "{prefix}&cInput must be in a 'key:value,key1=value1' format. Either ':' or '=' can be used."
+    registry: "{prefix}&cUnknown {registry}: {input}"
+    state: "{prefix}&cExpected none/allow/deny but got '{input}'"
+    timestamp: "{prefix}&cUnrecognized input."
+    timestamp-format: "{prefix}&cExpected 'now' or ISO 8601 formatted input."
+    uuid: "{prefix}&cNot a valid uuid: {input}"
+    vector-format: "{prefix}&cExpected 'here' or x,y,z."
+    weather: "{prefix}&cUnknown weather type: {input}"
+    unknown-plugin: "{prefix}&cThe plugin that registered this flag is not currently installed."

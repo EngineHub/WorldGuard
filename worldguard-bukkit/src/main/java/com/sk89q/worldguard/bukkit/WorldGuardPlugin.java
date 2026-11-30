@@ -75,6 +75,7 @@ import com.sk89q.worldguard.protection.managers.storage.RegionDriver;
 import com.sk89q.worldguard.protection.managers.storage.file.DirectoryYamlDriver;
 import com.sk89q.worldguard.protection.managers.storage.sql.SQLDriver;
 import com.sk89q.worldguard.protection.regions.ProtectedRegion;
+import com.sk89q.worldguard.util.Messages;
 import com.sk89q.worldguard.util.logging.RecordMessagePrefixer;
 import io.papermc.lib.PaperLib;
 import io.papermc.paper.ServerBuildInfo;
@@ -83,7 +84,6 @@ import org.bstats.charts.DrilldownPie;
 import org.bstats.charts.SimplePie;
 import org.bstats.charts.SingleLineChart;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.World;
 import org.bukkit.command.Command;
@@ -322,19 +322,32 @@ public class WorldGuardPlugin extends JavaPlugin {
                 throw t;
             }
         } catch (CommandPermissionsException e) {
-            sender.sendMessage(ChatColor.RED + "You don't have permission.");
+            sendMessage(sender, Messages.get("general.no-permission"));
         } catch (MissingNestedCommandException e) {
-            sender.sendMessage(ChatColor.RED + e.getUsage());
+            sendMessage(sender, Messages.get("command.usage", "usage", e.getUsage()));
         } catch (CommandUsageException e) {
-            sender.sendMessage(ChatColor.RED + e.getMessage());
-            sender.sendMessage(ChatColor.RED + e.getUsage());
+            if (e.getMessage() != null && !e.getMessage().isEmpty()) {
+                sendMessage(
+                    sender, Messages.get("command.error", "error", e.getMessage()));
+            }
+            sendMessage(sender, Messages.get("command.usage", "usage", e.getUsage()));
         } catch (WrappedCommandException e) {
-            sender.sendMessage(ChatColor.RED + e.getCause().getMessage());
+            sendMessage(sender,
+                Messages.get("command.error", "error", e.getCause().getMessage()));
         } catch (CommandException e) {
-            sender.sendMessage(ChatColor.RED + e.getMessage());
+            sendMessage(sender, e.getMessage());
         }
 
         return true;
+    }
+
+    private static void sendMessage(CommandSender sender, String message) {
+        if (message == null || message.isEmpty()) {
+            return;
+        }
+        for (String line : message.split("\\n")) {
+            sender.sendMessage(line);
+        }
     }
 
     /**

@@ -34,6 +34,7 @@ import com.sk89q.worldguard.protection.managers.RegionManager;
 import com.sk89q.worldguard.protection.regions.ProtectedRegion;
 import com.sk89q.worldguard.protection.util.DomainInputResolver;
 import com.sk89q.worldguard.protection.util.DomainInputResolver.UserLocatorPolicy;
+import com.sk89q.worldguard.util.Messages;
 
 import java.util.concurrent.Callable;
 
@@ -68,13 +69,17 @@ public class MemberCommands extends RegionCommandsBase {
                 WorldGuard.getInstance().getProfileService(), args.getParsedPaddedSlice(1, 0));
         resolver.setLocatorPolicy(args.hasFlag('n') ? UserLocatorPolicy.NAME_ONLY : UserLocatorPolicy.UUID_ONLY);
 
-
-        final String description = String.format("Adding members to the region '%s' on '%s'", region.getId(), world.getName());
+        final String description =
+            Messages.getPlain("commands.region.member.add.waiting", "region",
+                region.getId(), "world", world.getName());
         AsyncCommandBuilder.wrap(resolver, sender)
-                .registerWithSupervisor(worldGuard.getSupervisor(), description)
-                .onSuccess(String.format("Region '%s' updated with new members.", region.getId()), region.getMembers()::addAll)
-                .onFailure("Failed to add new members", worldGuard.getExceptionConverter())
-                .buildAndExec(worldGuard.getExecutorService());
+            .registerWithSupervisor(worldGuard.getSupervisor(), description)
+            .onSuccess(Messages.component("commands.region.member.add.success", "region",
+                           region.getId()),
+                region.getMembers()::addAll)
+            .onFailure(Messages.component("commands.region.member.add.failed"),
+                worldGuard.getExceptionConverter())
+            .buildAndExec(worldGuard.getExecutorService());
     }
 
     @Command(aliases = {"addowner", "addowner", "ao"},
@@ -103,12 +108,17 @@ public class MemberCommands extends RegionCommandsBase {
         resolver.setLocatorPolicy(args.hasFlag('n') ? UserLocatorPolicy.NAME_ONLY : UserLocatorPolicy.UUID_ONLY);
 
 
-        final String description = String.format("Adding owners to the region '%s' on '%s'", region.getId(), world.getName());
-        AsyncCommandBuilder.wrap(checkedAddOwners(sender, manager, region, world, resolver), sender)
-                .registerWithSupervisor(worldGuard.getSupervisor(), description)
-                .onSuccess(String.format("Region '%s' updated with new owners.", region.getId()), region.getOwners()::addAll)
-                .onFailure("Failed to add new owners", worldGuard.getExceptionConverter())
-                .buildAndExec(worldGuard.getExecutorService());
+        final String description = Messages.getPlain("commands.region.owner.add.waiting",
+                "region", region.getId(), "world", world.getName());
+        AsyncCommandBuilder
+            .wrap(checkedAddOwners(sender, manager, region, world, resolver), sender)
+            .registerWithSupervisor(worldGuard.getSupervisor(), description)
+            .onSuccess(Messages.component("commands.region.owner.add.success", "region",
+                           region.getId()),
+                region.getOwners()::addAll)
+            .onFailure(Messages.component("commands.region.owner.add.failed"),
+                worldGuard.getExceptionConverter())
+            .buildAndExec(worldGuard.getExecutorService());
     }
 
     private static Callable<DefaultDomain> checkedAddOwners(Actor sender, RegionManager manager, ProtectedRegion region,
@@ -123,7 +133,8 @@ public class MemberCommands extends RegionCommandsBase {
                             .get(world).getMaxRegionCount(player);
                     if (maxRegionCount >= 0 && manager.getRegionCountOfPlayer(player)
                             >= maxRegionCount) {
-                        throw new CommandException("You already own the maximum allowed amount of regions.");
+                        throw new CommandException(
+                            Messages.get("commands.region.owner.limit"));
                     }
                 }
             }
@@ -167,7 +178,8 @@ public class MemberCommands extends RegionCommandsBase {
             callable = region::getMembers;
         } else {
             if (args.argsLength() < 2) {
-                throw new CommandException("List some names to remove, or use -a to remove all.");
+                throw new CommandException(
+                    Messages.get("commands.region.member.list-required"));
             }
 
             // Resolve members asynchronously
@@ -178,13 +190,19 @@ public class MemberCommands extends RegionCommandsBase {
             callable = resolver;
         }
 
-        final String description = String.format("Removing members from the region '%s' on '%s'", region.getId(), world.getName());
+        final String description =
+            Messages.getPlain("commands.region.member.remove.waiting", "region",
+                region.getId(), "world", world.getName());
         AsyncCommandBuilder.wrap(callable, sender)
-                .registerWithSupervisor(worldGuard.getSupervisor(), description)
-                .sendMessageAfterDelay("(Please wait... querying player names...)")
-                .onSuccess(String.format("Region '%s' updated with members removed.", region.getId()), region.getMembers()::removeAll)
-                .onFailure("Failed to remove members", worldGuard.getExceptionConverter())
-                .buildAndExec(worldGuard.getExecutorService());
+            .registerWithSupervisor(worldGuard.getSupervisor(), description)
+            .sendMessageAfterDelay(
+                Messages.component("commands.region.member.query-names"))
+            .onSuccess(Messages.component("commands.region.member.remove.success",
+                           "region", region.getId()),
+                region.getMembers()::removeAll)
+            .onFailure(Messages.component("commands.region.member.remove.failed"),
+                worldGuard.getExceptionConverter())
+            .buildAndExec(worldGuard.getExecutorService());
     }
 
     @Command(aliases = {"removeowner", "remowner", "ro"},
@@ -210,7 +228,8 @@ public class MemberCommands extends RegionCommandsBase {
             callable = region::getOwners;
         } else {
             if (args.argsLength() < 2) {
-                throw new CommandException("List some names to remove, or use -a to remove all.");
+                throw new CommandException(
+                    Messages.get("commands.region.member.list-required"));
             }
 
             // Resolve owners asynchronously
@@ -221,12 +240,18 @@ public class MemberCommands extends RegionCommandsBase {
             callable = resolver;
         }
 
-        final String description = String.format("Removing owners from the region '%s' on '%s'", region.getId(), world.getName());
+        final String description =
+            Messages.getPlain("commands.region.owner.remove.waiting", "region",
+                region.getId(), "world", world.getName());
         AsyncCommandBuilder.wrap(callable, sender)
-                .registerWithSupervisor(worldGuard.getSupervisor(), description)
-                .sendMessageAfterDelay("(Please wait... querying player names...)")
-                .onSuccess(String.format("Region '%s' updated with owners removed.", region.getId()), region.getOwners()::removeAll)
-                .onFailure("Failed to remove owners", worldGuard.getExceptionConverter())
-                .buildAndExec(worldGuard.getExecutorService());
+            .registerWithSupervisor(worldGuard.getSupervisor(), description)
+            .sendMessageAfterDelay(
+                Messages.component("commands.region.member.query-names"))
+            .onSuccess(Messages.component("commands.region.owner.remove.success",
+                           "region", region.getId()),
+                region.getOwners()::removeAll)
+            .onFailure(Messages.component("commands.region.owner.remove.failed"),
+                worldGuard.getExceptionConverter())
+            .buildAndExec(worldGuard.getExecutorService());
     }
 }

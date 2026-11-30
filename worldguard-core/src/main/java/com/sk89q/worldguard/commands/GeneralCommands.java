@@ -30,6 +30,7 @@ import com.sk89q.worldedit.util.auth.AuthorizationException;
 import com.sk89q.worldguard.LocalPlayer;
 import com.sk89q.worldguard.WorldGuard;
 import com.sk89q.worldguard.session.Session;
+import com.sk89q.worldguard.util.Messages;
 import com.sk89q.worldguard.session.handler.GodMode;
 
 public class GeneralCommands {
@@ -66,13 +67,13 @@ public class GeneralCommands {
 
                 // Tell the user
                 if (player.equals(sender)) {
-                    player.print("God mode enabled! Use /ungod to disable.");
+                    player.printRaw(Messages.get("commands.god.self-enabled"));
 
                     // Keep track of this
                     included = true;
                 } else if (!args.hasFlag('s')) {
-                    player.print("God enabled by " + sender.getDisplayName() + ".");
-
+                    player.printRaw(Messages.get(
+                        "commands.god.enabled-by", "sender", sender.getDisplayName()));
                 }
             }
         }
@@ -80,7 +81,7 @@ public class GeneralCommands {
         // The player didn't receive any items, then we need to send the
         // user a message so s/he know that something is indeed working
         if (!included) {
-            sender.print("Players now have god mode.");
+            sender.printRaw(Messages.get("commands.god.others-enabled"));
         }
     }
     
@@ -109,13 +110,13 @@ public class GeneralCommands {
             if (GodMode.set(player, session, false)) {
                 // Tell the user
                 if (player.equals(sender)) {
-                    player.print("God mode disabled!");
+                    player.printRaw(Messages.get("commands.god.self-disabled"));
 
                     // Keep track of this
                     included = true;
                 } else if (!args.hasFlag('s')) {
-                    player.print("God disabled by " + sender.getDisplayName() + ".");
-
+                    player.printRaw(Messages.get(
+                        "commands.god.disabled-by", "sender", sender.getDisplayName()));
                 }
             }
         }
@@ -123,7 +124,7 @@ public class GeneralCommands {
         // The player didn't receive any items, then we need to send the
         // user a message so s/he know that something is indeed working
         if (!included) {
-            sender.print("Players no longer have god mode.");
+            sender.printRaw(Messages.get("commands.god.others-disabled"));
         }
     }
     
@@ -154,20 +155,20 @@ public class GeneralCommands {
             
             // Tell the user
             if (player.equals(sender)) {
-                player.print("Healed!");
+                player.printRaw(Messages.get("commands.heal.self"));
                 
                 // Keep track of this
                 included = true;
             } else if (!args.hasFlag('s')) {
-                player.print("Healed by " + sender.getDisplayName() + ".");
-                
+                player.printRaw(
+                    Messages.get("commands.heal.by", "sender", sender.getDisplayName()));
             }
         }
         
         // The player didn't receive any items, then we need to send the
         // user a message so s/he know that something is indeed working
         if (!included) {
-            sender.print("Players healed.");
+            sender.printRaw(Messages.get("commands.heal.others"));
         }
     }
     
@@ -195,20 +196,20 @@ public class GeneralCommands {
             
             // Tell the user
             if (player.equals(sender)) {
-                player.print("Slain!");
+                player.printRaw(Messages.get("commands.slay.self"));
                 
                 // Keep track of this
                 included = true;
             } else if (!args.hasFlag('s')) {
-                player.print("Slain by " + sender.getDisplayName() + ".");
-                
+                player.printRaw(
+                    Messages.get("commands.slay.by", "sender", sender.getDisplayName()));
             }
         }
         
         // The player didn't receive any items, then we need to send the
         // user a message so s/he know that something is indeed working
         if (!included) {
-            sender.print("Players slain.");
+            sender.printRaw(Messages.get("commands.slay.others"));
         }
     }
     
@@ -220,12 +221,13 @@ public class GeneralCommands {
         if (args.argsLength() == 0) {
             player.setCompassTarget(new Location(player.getWorld(), player.getWorld().getSpawnPosition().toVector3()));
             
-            sender.print("Compass reset to spawn.");
+            sender.printRaw(Messages.get("commands.locate.spawn"));
         } else {
             LocalPlayer target = worldGuard.getPlatform().getMatcher().matchSinglePlayer(sender, args.getString(0));
             player.setCompassTarget(target.getLocation());
-            
-            sender.print("Compass repointed.");
+
+            sender.printRaw(
+                Messages.get("commands.locate.target", "player", target.getName()));
         }
     }
     
@@ -237,6 +239,6 @@ public class GeneralCommands {
 
         WorldGuard.getInstance().getPlatform().stackPlayerInventory(player);
 
-        player.print("Items compacted into stacks!");
+        player.printRaw(Messages.get("commands.stack.success"));
     }
 }

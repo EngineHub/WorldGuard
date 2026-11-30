@@ -37,9 +37,9 @@ import com.sk89q.worldguard.session.MoveType;
 import com.sk89q.worldguard.session.Session;
 import com.sk89q.worldguard.session.handler.GameModeFlag;
 import com.sk89q.worldguard.util.Entities;
+import com.sk89q.worldguard.util.Messages;
 import com.sk89q.worldguard.util.command.CommandFilter;
 import com.sk89q.worldguard.util.profile.Profile;
-import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
@@ -108,8 +108,7 @@ public class WorldGuardPlayerListener extends AbstractListener {
         WorldConfiguration wcfg = getWorldConfig(world);
 
         if (cfg.activityHaltToggle) {
-            player.sendMessage(ChatColor.YELLOW
-                    + "Intensive server activity has been HALTED.");
+            player.sendMessage(Messages.get("protection.activity-halted"));
 
             int removed = 0;
 
@@ -127,8 +126,7 @@ public class WorldGuardPlayerListener extends AbstractListener {
         }
 
         if (wcfg.fireSpreadDisableToggle) {
-            player.sendMessage(ChatColor.YELLOW
-                    + "Fire spread is currently globally disabled for this world.");
+            player.sendMessage(Messages.get("protection.fire-disabled"));
         }
 
         Events.fire(new ProcessPlayerEvent(player));
@@ -147,7 +145,8 @@ public class WorldGuardPlayerListener extends AbstractListener {
 
             if (!chatFrom.testState(localPlayer, Flags.SEND_CHAT)) {
                 String message = chatFrom.queryValue(localPlayer, Flags.DENY_MESSAGE);
-                RegionProtectionListener.formatAndSendDenyMessage("chat", localPlayer, message);
+                RegionProtectionListener.formatAndSendDenyMessage(
+                        Messages.getRaw("protection.what.chat"), localPlayer, message);
                 event.setCancelled(true);
                 return;
             }
@@ -188,7 +187,7 @@ public class WorldGuardPlayerListener extends AbstractListener {
                     && !(cfg.hostKeysAllowFMLClients &&
                             (hostname.equals(hostKey + "\u0000FML\u0000") || hostname.equals(hostKey + "\u0000FML2\u0000")))) {
                 event.disallow(PlayerLoginEvent.Result.KICK_OTHER,
-                        "You did not join with the valid host key!");
+                        Messages.get("protection.host-key"));
                 log.warning("WorldGuard host key check: " +
                         player.getName() + " joined with '" + hostname +
                         "' but '" + hostKey + "' was expected. Kicked!");
@@ -221,7 +220,7 @@ public class WorldGuardPlayerListener extends AbstractListener {
             ItemStack heldItem = player.getInventory().getItem(slot);
             if (heldItem != null && heldItem.getAmount() < 0) {
                 player.getInventory().setItem(slot, null);
-                player.sendMessage(ChatColor.RED + "Infinite stack removed.");
+                player.sendMessage(Messages.get("protection.infinite-stack.removed"));
             }
         }
     }
@@ -252,7 +251,8 @@ public class WorldGuardPlayerListener extends AbstractListener {
                 ItemStack heldItem = player.getInventory().getItem(slot);
                 if (heldItem != null && heldItem.getAmount() < 0) {
                     player.getInventory().setItem(slot, null);
-                    player.sendMessage(ChatColor.RED + "Infinite stack in slot #" + slot + " removed.");
+                    player.sendMessage(
+                        Messages.get("protection.infinite-stack.slot", "slot", slot));
                 }
             }
         }
@@ -264,7 +264,10 @@ public class WorldGuardPlayerListener extends AbstractListener {
                 ApplicableRegionSet set = WorldGuard.getInstance().getPlatform().getRegionContainer().createQuery()
                         .getApplicableRegions(BukkitAdapter.adapt(block.getLocation()), RegionQuery.QueryOption.SORT);
                 if (set.size() > 0) {
-                    player.sendMessage(ChatColor.YELLOW + "Can you build? " + (set.testState(localPlayer, Flags.BUILD) ? "Yes" : "No"));
+                    player.sendMessage(Messages.get("protection.wand.can-build",
+                            "result", set.testState(localPlayer, Flags.BUILD)
+                                    ? Messages.getRaw("protection.wand.yes")
+                                    : Messages.getRaw("protection.wand.no")));
 
                     StringBuilder str = new StringBuilder();
                     for (Iterator<ProtectedRegion> it = set.iterator(); it.hasNext();) {
@@ -274,9 +277,10 @@ public class WorldGuardPlayerListener extends AbstractListener {
                         }
                     }
 
-                    localPlayer.print("Applicable regions: " + str);
+                    localPlayer.printRaw(
+                        Messages.get("protection.wand.regions", "regions", str));
                 } else {
-                    localPlayer.print("WorldGuard: No defined regions here!");
+                    localPlayer.printRaw(Messages.get("protection.wand.no-regions"));
                 }
 
                 event.setUseItemInHand(Event.Result.DENY);
@@ -343,7 +347,7 @@ public class WorldGuardPlayerListener extends AbstractListener {
             ItemStack heldItem = player.getInventory().getItem(newSlot);
             if (heldItem != null && heldItem.getAmount() < 0) {
                 player.getInventory().setItem(newSlot, null);
-                player.sendMessage(ChatColor.RED + "Infinite stack removed.");
+                player.sendMessage(Messages.get("protection.infinite-stack.removed"));
             }
         }
     }
@@ -379,7 +383,7 @@ public class WorldGuardPlayerListener extends AbstractListener {
                     }
                     if (cancel) {
                         if (message != null && !message.isEmpty()) {
-                            player.sendMessage(message);
+                            player.sendMessage(prepareTeleportMessage(message));
                         }
                         event.setCancelled(true);
                         return;
@@ -398,7 +402,7 @@ public class WorldGuardPlayerListener extends AbstractListener {
                     }
                     if (cancel) {
                         if (message != null && !message.isEmpty()) {
-                            player.sendMessage(message);
+                            player.sendMessage(prepareTeleportMessage(message));
                         }
                         event.setCancelled(true);
                         return;
@@ -411,6 +415,16 @@ public class WorldGuardPlayerListener extends AbstractListener {
                 return;
             }
         }
+    }
+
+    private static String prepareTeleportMessage(String message) {
+        if (Flags.EXIT_DENY_MESSAGE.getDefault().equals(message)) {
+            return Messages.get("flags.default.exit-deny-message");
+        }
+        if (Flags.ENTRY_DENY_MESSAGE.getDefault().equals(message)) {
+            return Messages.get("flags.default.entry-deny-message");
+        }
+        return Messages.colorize(message);
     }
 
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
@@ -430,7 +444,10 @@ public class WorldGuardPlayerListener extends AbstractListener {
 
             if (!test.apply(event.getMessage())) {
                 String message = set.queryValue(localPlayer, Flags.DENY_MESSAGE);
-                RegionProtectionListener.formatAndSendDenyMessage("use " + event.getMessage(), localPlayer, message);
+                RegionProtectionListener.formatAndSendDenyMessage(
+                    Messages.getRaw(
+                        "protection.what.use-command", "command", event.getMessage()),
+                    localPlayer, message);
                 event.setCancelled(true);
                 return;
             }
@@ -438,7 +455,7 @@ public class WorldGuardPlayerListener extends AbstractListener {
 
         if (cfg.blockInGameOp) {
             if (opPattern.matcher(event.getMessage()).matches()) {
-                player.sendMessage(ChatColor.RED + "/op and /deop can only be used in console (as set by a WG setting).");
+                player.sendMessage(Messages.get("protection.op-console-only"));
                 event.setCancelled(true);
                 return;
             }

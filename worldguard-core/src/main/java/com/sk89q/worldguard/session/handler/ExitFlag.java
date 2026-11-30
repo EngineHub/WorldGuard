@@ -24,6 +24,7 @@ import com.sk89q.worldedit.world.World;
 import com.sk89q.worldguard.LocalPlayer;
 import com.sk89q.worldguard.commands.CommandUtils;
 import com.sk89q.worldguard.protection.ApplicableRegionSet;
+import com.sk89q.worldguard.util.Messages;
 import com.sk89q.worldguard.protection.flags.Flags;
 import com.sk89q.worldguard.protection.flags.StateFlag;
 import com.sk89q.worldguard.protection.flags.StateFlag.State;
@@ -52,6 +53,9 @@ public class ExitFlag extends FlagValueChangeHandler<State> {
     private void update(LocalPlayer localPlayer, ApplicableRegionSet set, boolean allowed) {
         if (!allowed) {
             storedMessage = set.queryValue(localPlayer, Flags.EXIT_DENY_MESSAGE);
+            if (Flags.EXIT_DENY_MESSAGE.getDefault().equals(storedMessage)) {
+                storedMessage = Messages.get("flags.default.exit-deny-message");
+            }
             exitViaTeleport = set.testState(localPlayer, Flags.EXIT_VIA_TELEPORT);
         }
     }

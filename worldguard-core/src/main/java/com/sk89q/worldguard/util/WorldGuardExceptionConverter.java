@@ -48,10 +48,10 @@ public class WorldGuardExceptionConverter extends ExceptionConverterHelper {
         final Matcher matcher = numberFormat.matcher(e.getMessage());
 
         if (matcher.matches()) {
-            throw newCommandException("Number expected; string \"" + matcher.group(1)
-                    + "\" given.", e);
+            throw newCommandException(
+                Messages.get("general.number-expected", "input", matcher.group(1)), e);
         } else {
-            throw newCommandException("Number expected; string given.", e);
+            throw newCommandException(Messages.get("general.number-expected-string"), e);
         }
     }
 
@@ -68,7 +68,8 @@ public class WorldGuardExceptionConverter extends ExceptionConverterHelper {
 
     @ExceptionMatch
     public void convert(RejectedExecutionException e) throws CommandException {
-        throw newCommandException("There are currently too many tasks queued to add yours. Use /wg running to list queued and running tasks.", e);
+        throw newCommandException("There are currently too many tasks queued to add yours. "
+                + "Use /wg running to list queued and running tasks.", e);
     }
 
     @ExceptionMatch
@@ -93,6 +94,6 @@ public class WorldGuardExceptionConverter extends ExceptionConverterHelper {
 
     @ExceptionMatch
     public void convert(AuthorizationException e) throws CommandException {
-        throw newCommandException("You don't have permission to do that.", e);
+        throw newCommandException(Messages.get("general.no-permission"), e);
     }
 }
