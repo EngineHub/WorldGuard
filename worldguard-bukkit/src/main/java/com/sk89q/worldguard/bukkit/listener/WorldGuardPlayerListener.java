@@ -40,6 +40,7 @@ import com.sk89q.worldguard.session.handler.GameModeFlag;
 import com.sk89q.worldguard.util.Entities;
 import com.sk89q.worldguard.util.command.CommandFilter;
 import com.sk89q.worldguard.util.profile.Profile;
+import io.papermc.lib.PaperLib;
 import io.papermc.paper.connection.PlayerLoginConnection;
 import io.papermc.paper.event.connection.PlayerConnectionValidateLoginEvent;
 import org.bukkit.Bukkit;
@@ -52,6 +53,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.AsyncPlayerPreLoginEvent;
@@ -64,6 +66,7 @@ import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.PluginManager;
 
 import java.util.Iterator;
 import java.util.Set;
@@ -81,6 +84,16 @@ public class WorldGuardPlayerListener extends AbstractListener {
 
     public WorldGuardPlayerListener(WorldGuardPlugin plugin) {
         super(plugin);
+    }
+
+    @Override
+    public void registerEvents() {
+        super.registerEvents();
+
+        if (PaperLib.isPaper()) {
+            PluginManager pm = getPlugin().getServer().getPluginManager();
+            pm.registerEvents(new PaperListener(), getPlugin());
+        }
     }
 
 
@@ -200,20 +213,6 @@ public class WorldGuardPlayerListener extends AbstractListener {
                         event.getName() + " joined with '" + hostname +
                         "' but '" + hostKey + "' was expected. Kicked!");
                 return;
-            }
-        }
-    }
-
-    @EventHandler
-    public void onPlayerConnectionValidateLogin(PlayerConnectionValidateLoginEvent event) {
-        if (!(event.getConnection() instanceof PlayerLoginConnection connection)) {
-            return;
-        }
-
-        if (getConfig().deopOnJoin) {
-            PlayerProfile profile = connection.getAuthenticatedProfile();
-            if (profile != null && profile.getId() != null) {
-                Bukkit.getOfflinePlayer(profile.getId()).setOp(false);
             }
         }
     }
@@ -458,6 +457,22 @@ public class WorldGuardPlayerListener extends AbstractListener {
                 player.sendMessage(ChatColor.RED + "/op and /deop can only be used in console (as set by a WG setting).");
                 event.setCancelled(true);
                 return;
+            }
+        }
+    }
+
+    private static class PaperListener implements Listener {
+        @EventHandler
+        public void onPlayerConnectionValidateLogin(PlayerConnectionValidateLoginEvent event) {
+            if (!(event.getConnection() instanceof PlayerLoginConnection connection)) {
+                return;
+            }
+
+            if (getConfig().deopOnJoin) {
+                PlayerProfile profile = connection.getAuthenticatedProfile();
+                if (profile != null && profile.getId() != null) {
+                    Bukkit.getOfflinePlayer(profile.getId()).setOp(false);
+                }
             }
         }
     }

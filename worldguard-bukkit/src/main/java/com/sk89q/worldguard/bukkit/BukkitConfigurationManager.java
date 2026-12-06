@@ -24,6 +24,7 @@ import com.sk89q.worldedit.extension.platform.Capability;
 import com.sk89q.worldedit.world.World;
 import com.sk89q.worldguard.config.YamlConfigurationManager;
 import com.sk89q.worldedit.util.report.Unreported;
+import io.papermc.lib.PaperLib;
 
 import java.io.File;
 import java.util.Collection;
@@ -56,6 +57,10 @@ public class BukkitConfigurationManager extends YamlConfigurationManager {
     public void load() {
         super.load();
         this.extraStats = getConfig().getBoolean("custom-metrics-charts", true);
+
+        if (deopOnJoin && !PaperLib.isPaper()) {
+            log.warning("security.deop-everyone-on-join is deprecated for Spigot and will have no effect on this server. Please migrate to Paper if you want to use this feature.");
+        }
     }
 
     @Override
