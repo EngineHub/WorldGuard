@@ -59,7 +59,7 @@ public class BukkitConfigurationManager extends YamlConfigurationManager {
         this.extraStats = getConfig().getBoolean("custom-metrics-charts", true);
 
         if (deopOnJoin && !PaperLib.isPaper()) {
-            log.warning("security.deop-everyone-on-join is deprecated for Spigot and will have no effect on this server. Please migrate to Paper if you want to use this feature.");
+            log.warning("security.deop-everyone-on-join is unavailable on Spigot due to platform limitation, and will have no effect on this server. If you depend on this feature, please try Paper instead.");
         }
     }
 
