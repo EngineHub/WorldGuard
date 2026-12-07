@@ -32,6 +32,7 @@ import com.sk89q.worldguard.util.sql.DataSourceConfig;
 import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 public abstract class YamlConfigurationManager extends ConfigurationManager {
@@ -72,17 +73,18 @@ public abstract class YamlConfigurationManager extends ConfigurationManager {
         deopOnJoin = config.getBoolean("security.deop-everyone-on-join", false);
         blockInGameOp = config.getBoolean("security.block-in-game-op-command", false);
 
-        hostKeys = new HashMap<>();
+        Map<String, String> keys = new HashMap<>();
         Object hostKeysRaw = config.getProperty("host-keys");
         if (!(hostKeysRaw instanceof Map)) {
             config.setProperty("host-keys", new HashMap<String, String>());
         } else {
-            for (Map.Entry<Object, Object> entry : ((Map<Object, Object>) hostKeysRaw).entrySet()) {
+            for (Map.Entry<?, ?> entry : ((Map<?, ?>) hostKeysRaw).entrySet()) {
                 String key = String.valueOf(entry.getKey());
                 String value = String.valueOf(entry.getValue());
-                hostKeys.put(key.toLowerCase(), value);
+                keys.put(key.toLowerCase(Locale.ROOT), value);
             }
         }
+        hostKeys = ImmutableMap.copyOf(keys);
         hostKeysAllowFMLClients = config.getBoolean("security.host-keys-allow-forge-clients", false);
 
         // ====================================================================
