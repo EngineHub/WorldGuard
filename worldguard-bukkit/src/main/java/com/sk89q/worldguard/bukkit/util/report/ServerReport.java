@@ -38,11 +38,12 @@ public class ServerReport extends DataReport {
 
         DataReport onlineMode = new DataReport("Online Mode");
         onlineMode.append("enabled?", server.getOnlineMode());
-        if (PaperLib.isSpigot()) {
+        if (PaperLib.isSpigot() && !PaperLib.isPaper()) {
             onlineMode.append("BungeeCord support?", Bukkit.spigot().getConfig().getBoolean("settings.bungeecord", false));
         }
         if (PaperLib.isPaper()) {
-            onlineMode.append("Velocity support?", Bukkit.spigot().getPaperConfig().getBoolean("proxies.velocity.enabled", false));
+            onlineMode.append("Proxy support?", Bukkit.getServerConfig().isProxyEnabled());
+            onlineMode.append("Proxy online mode?", Bukkit.getServerConfig().isProxyOnlineMode());
         }
         append(onlineMode.getTitle(), onlineMode);
 
