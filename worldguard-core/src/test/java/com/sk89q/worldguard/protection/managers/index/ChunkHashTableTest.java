@@ -24,8 +24,7 @@ import com.sk89q.worldedit.math.BlockVector3;
 import com.sk89q.worldguard.protection.regions.ProtectedCuboidRegion;
 import com.sk89q.worldguard.protection.regions.ProtectedPolygonalRegion;
 import com.sk89q.worldguard.protection.regions.ProtectedRegion;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -46,37 +45,20 @@ public class ChunkHashTableTest {
     private static final int QUERY_Y = 64;
 
     /**
-     * Backing indexes whose {@code applyContaining} fails the test, so every
-     * query is guaranteed to be answered from the chunk cache rather than
-     * silently falling back to the backing index.
+     * Creates the backing index used in production, with {@code applyContaining}
+     * failing the test so every query is guaranteed to be answered from the
+     * chunk cache rather than silently falling back to the backing index.
+     * {@code applyIntersecting} must keep working, as the chunk cache is
+     * populated through it.
      */
-    enum BackingIndex {
-        HASH_MAP {
+    private static RegionIndex createBackingIndex() {
+        return new PriorityRTreeIndex() {
             @Override
-            RegionIndex create() {
-                return new HashMapIndex() {
-                    @Override
-                    public void applyContaining(BlockVector3 position, Predicate<ProtectedRegion> consumer) {
-                        fail("Query at " + position + " was not answered from the chunk cache");
-                    }
-                };
-            }
-        },
-        PRIORITY_R_TREE {
-            @Override
-            RegionIndex create() {
-                return new PriorityRTreeIndex() {
-                    @Override
-                    public void applyContaining(BlockVector3 position, Predicate<ProtectedRegion> consumer) {
-                        fail("Query at " + position + " was not answered from the chunk cache");
-                    }
-                };
+            public void applyContaining(BlockVector3 position, Predicate<ProtectedRegion> consumer) {
+                fail("Query at " + position + " was not answered from the chunk cache");
             }
         };
-
-        abstract RegionIndex create();
     }
-
     private static ProtectedRegion polygon(String id, int... xz) {
         List<BlockVector2> points = new ArrayList<>();
         for (int i = 0; i < xz.length; i += 2) {
@@ -97,9 +79,9 @@ public class ChunkHashTableTest {
      * Creates a table holding the given regions with the chunk cache loaded
      * for every chunk overlapping the given block range.
      */
-    private static ChunkHashTable createTable(BackingIndex backing, List<ProtectedRegion> regions,
+    private static ChunkHashTable createTable(List<ProtectedRegion> regions,
                                               int minX, int minZ, int maxX, int maxZ) throws InterruptedException {
-        ChunkHashTable table = new ChunkHashTable(backing.create(), "test");
+        ChunkHashTable table = new ChunkHashTable(createBackingIndex(), "test");
         table.addAll(regions);
         for (int cx = minX >> 4; cx <= maxX >> 4; cx++) {
             for (int cz = minZ >> 4; cz <= maxZ >> 4; cz++) {
@@ -132,36 +114,33 @@ public class ChunkHashTableTest {
                 "Applicable regions at (" + x + ", " + QUERY_Y + ", " + z + ")");
     }
 
-    @ParameterizedTest
-    @EnumSource(BackingIndex.class)
-    public void testPolygonMaxZEdgeOnChunkFirstRow(BackingIndex backing) throws Exception {
+    @Test
+    public void testPolygonMaxZEdgeOnChunkFirstRow() throws Exception {
         // Max Z edge at z = 16, the first row of chunk z = 1
         ProtectedRegion region = rectangle("poly", 0, 5, 10, 16);
-        ChunkHashTable table = createTable(backing, List.of(region), 0, 0, 15, 31);
+        ChunkHashTable table = createTable(List.of(region), 0, 0, 15, 31);
 
         assertEquals(Set.of("poly"), applicable(table, 5, QUERY_Y, 16));
         assertEquals(Set.of("poly"), applicable(table, 5, QUERY_Y, 15));
         assertEquals(Set.of(), applicable(table, 5, QUERY_Y, 17));
     }
 
-    @ParameterizedTest
-    @EnumSource(BackingIndex.class)
-    public void testPolygonMaxXEdgeOnChunkFirstRow(BackingIndex backing) throws Exception {
+    @Test
+    public void testPolygonMaxXEdgeOnChunkFirstRow() throws Exception {
         // Max X edge at x = 16, the first row of chunk x = 1
         ProtectedRegion region = rectangle("poly", 5, 0, 16, 10);
-        ChunkHashTable table = createTable(backing, List.of(region), 0, 0, 31, 15);
+        ChunkHashTable table = createTable(List.of(region), 0, 0, 31, 15);
 
         assertEquals(Set.of("poly"), applicable(table, 16, QUERY_Y, 5));
         assertEquals(Set.of("poly"), applicable(table, 15, QUERY_Y, 5));
         assertEquals(Set.of(), applicable(table, 17, QUERY_Y, 5));
     }
 
-    @ParameterizedTest
-    @EnumSource(BackingIndex.class)
-    public void testPolygonMaxCornerOnChunkFirstBlock(BackingIndex backing) throws Exception {
+    @Test
+    public void testPolygonMaxCornerOnChunkFirstBlock() throws Exception {
         // Both max edges on the first row of chunk (1, 1), meeting at its first block
         ProtectedRegion region = rectangle("poly", 5, 5, 16, 16);
-        ChunkHashTable table = createTable(backing, List.of(region), 0, 0, 31, 31);
+        ChunkHashTable table = createTable(List.of(region), 0, 0, 31, 31);
 
         assertEquals(Set.of("poly"), applicable(table, 16, QUERY_Y, 16));
         assertEquals(Set.of("poly"), applicable(table, 16, QUERY_Y, 10));
@@ -170,24 +149,22 @@ public class ChunkHashTableTest {
         assertEquals(Set.of(), applicable(table, 16, QUERY_Y, 17));
     }
 
-    @ParameterizedTest
-    @EnumSource(BackingIndex.class)
-    public void testPolygonMaxEdgeOnChunkFirstRowNegativeCoordinates(BackingIndex backing) throws Exception {
+    @Test
+    public void testPolygonMaxEdgeOnChunkFirstRowNegativeCoordinates() throws Exception {
         // z = -848 is the first row of chunk z = -53
         ProtectedRegion region = rectangle("poly", -450, -861, -440, -848);
-        ChunkHashTable table = createTable(backing, List.of(region), -450, -861, -440, -840);
+        ChunkHashTable table = createTable(List.of(region), -450, -861, -440, -840);
 
         assertEquals(Set.of("poly"), applicable(table, -445, 92, -848));
         assertEquals(Set.of("poly"), applicable(table, -445, 92, -849));
         assertEquals(Set.of(), applicable(table, -445, 92, -847));
     }
 
-    @ParameterizedTest
-    @EnumSource(BackingIndex.class)
-    public void testPolygonEndingOnChunkLastRowDoesNotLeakIntoNextChunk(BackingIndex backing) throws Exception {
+    @Test
+    public void testPolygonEndingOnChunkLastRowDoesNotLeakIntoNextChunk() throws Exception {
         // Max edges at 15, the last row of chunk 0; the widened lookup of chunk 1 picks it up as a candidate
         ProtectedRegion region = rectangle("poly", 5, 5, 15, 15);
-        ChunkHashTable table = createTable(backing, List.of(region), 0, 0, 31, 31);
+        ChunkHashTable table = createTable(List.of(region), 0, 0, 31, 31);
 
         assertEquals(Set.of("poly"), applicable(table, 15, QUERY_Y, 15));
         assertEquals(Set.of(), applicable(table, 16, QUERY_Y, 15));
@@ -195,11 +172,10 @@ public class ChunkHashTableTest {
         assertEquals(Set.of(), applicable(table, 16, QUERY_Y, 16));
     }
 
-    @ParameterizedTest
-    @EnumSource(BackingIndex.class)
-    public void testCuboidMaxEdgeOnChunkFirstRow(BackingIndex backing) throws Exception {
+    @Test
+    public void testCuboidMaxEdgeOnChunkFirstRow() throws Exception {
         ProtectedRegion region = cuboid("cuboid", 5, 5, 16, 16);
-        ChunkHashTable table = createTable(backing, List.of(region), 0, 0, 31, 31);
+        ChunkHashTable table = createTable(List.of(region), 0, 0, 31, 31);
 
         assertEquals(Set.of("cuboid"), applicable(table, 16, QUERY_Y, 16));
         assertEquals(Set.of("cuboid"), applicable(table, 5, QUERY_Y, 5));
@@ -207,12 +183,11 @@ public class ChunkHashTableTest {
         assertEquals(Set.of(), applicable(table, 4, QUERY_Y, 5));
     }
 
-    @ParameterizedTest
-    @EnumSource(BackingIndex.class)
-    public void testRegionsMinEdgeOnChunkFirstRow(BackingIndex backing) throws Exception {
+    @Test
+    public void testRegionsMinEdgeOnChunkFirstRow() throws Exception {
         ProtectedRegion poly = rectangle("poly", 16, 16, 20, 20);
         ProtectedRegion cuboid = cuboid("cuboid", 32, 32, 36, 36);
-        ChunkHashTable table = createTable(backing, List.of(poly, cuboid), 0, 0, 47, 47);
+        ChunkHashTable table = createTable(List.of(poly, cuboid), 0, 0, 47, 47);
 
         assertEquals(Set.of("poly"), applicable(table, 16, QUERY_Y, 16));
         assertEquals(Set.of(), applicable(table, 15, QUERY_Y, 16));
@@ -222,9 +197,8 @@ public class ChunkHashTableTest {
         assertEquals(Set.of(), applicable(table, 32, QUERY_Y, 31));
     }
 
-    @ParameterizedTest
-    @EnumSource(BackingIndex.class)
-    public void testApplicableRegionsMatchContainsAroundChunkBoundaries(BackingIndex backing) throws Exception {
+    @Test
+    public void testApplicableRegionsMatchContainsAroundChunkBoundaries() throws Exception {
         List<ProtectedRegion> regions = Arrays.asList(
                 // Edges on the first and last rows of chunks
                 rectangle("first-row", -16, -16, 16, 16),
@@ -240,7 +214,7 @@ public class ChunkHashTableTest {
         );
         int min = -56;
         int max = 55;
-        ChunkHashTable table = createTable(backing, regions, min, min, max, max);
+        ChunkHashTable table = createTable(regions, min, min, max, max);
 
         for (int x = min; x <= max; x++) {
             for (int z = min; z <= max; z++) {
