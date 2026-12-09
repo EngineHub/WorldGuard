@@ -66,7 +66,9 @@ import org.bukkit.event.entity.EntityMountEvent;
 import org.bukkit.event.entity.PlayerLeashEntityEvent;
 import org.bukkit.event.inventory.InventoryMoveItemEvent;
 import org.bukkit.event.inventory.InventoryOpenEvent;
+import org.bukkit.event.player.PlayerShearEntityEvent;
 import org.bukkit.event.player.PlayerTakeLecternBookEvent;
+import org.bukkit.event.player.PlayerUnleashEntityEvent;
 import org.bukkit.event.vehicle.VehicleExitEvent;
 
 import java.util.ArrayList;
@@ -432,7 +434,12 @@ public class RegionProtectionListener extends AbstractListener {
             }
         /* Ridden on use */
         } else if (Entities.isRiddenOnUse(entity)) {
-            if (event.getOriginalEvent() instanceof PlayerLeashEntityEvent) {
+            // leashing, unleashing and shearing don't mount the entity,
+            // so they aren't covered by the mount check below
+            Event original = event.getOriginalEvent();
+            if (original instanceof PlayerLeashEntityEvent
+                    || original instanceof PlayerUnleashEntityEvent
+                    || original instanceof PlayerShearEntityEvent) {
                 canUse = query.testBuild(BukkitAdapter.adapt(target), associable, combine(event));
                 what = "use that";
             } else {
