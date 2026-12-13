@@ -81,6 +81,7 @@ public final class Materials {
         ENTITY_ITEMS.put(EntityType.ARMOR_STAND, Material.ARMOR_STAND);
         ENTITY_ITEMS.put(EntityType.END_CRYSTAL, Material.END_CRYSTAL);
         ENTITY_ITEMS.put(EntityType.CUSHION, Material.WHITE_CUSHION);
+        ENTITY_ITEMS.put(EntityType.ICE_BALL, Material.ICE_BALL);
 
         // All boat items should have an entity equivalent, so we can use the tag to map them out.
         Tag.ITEMS_BOATS.getValues().forEach(mat -> {
@@ -957,6 +958,18 @@ public final class Materials {
         MATERIAL_FLAGS.put(Material.SHELF_MUSHROOM, 0);
         putMaterialTag(Tag.ITEMS_CUSHIONS, 0);
 
+        // 26.4
+        MATERIAL_FLAGS.put(Material.BRITTLE_ICE, 0);
+        MATERIAL_FLAGS.put(Material.ICE_CRYSTAL, 0);
+        MATERIAL_FLAGS.put(Material.ICE_BALL, 0);
+        MATERIAL_FLAGS.put(Material.CALCITE_PILLAR, 0);
+        MATERIAL_FLAGS.put(Material.CHISELED_PACKED_ICE, 0);
+        MATERIAL_FLAGS.put(Material.CHISELED_SOULSHALE, 0);
+        MATERIAL_FLAGS.put(Material.PACKED_ICE_BRICKS, 0);
+        MATERIAL_FLAGS.put(Material.POLISHED_CALCITE, 0);
+        MATERIAL_FLAGS.put(Material.POLISHED_CALCITE_BRICKS, 0);
+        MATERIAL_FLAGS.put(Material.SNOW_BRICKS, 0);
+
         Stream.concat(Stream.concat(
                 Tag.CORAL_BLOCKS.getValues().stream(),
                 Tag.CORALS.getValues().stream()),
@@ -1023,6 +1036,7 @@ public final class Materials {
         DAMAGE_EFFECTS.add(PotionEffectType.WEAVING);
         DAMAGE_EFFECTS.add(PotionEffectType.OOZING);
         DAMAGE_EFFECTS.add(PotionEffectType.INFESTED);
+        DAMAGE_EFFECTS.add(PotionEffectType.FREEZING);
     }
 
     private Materials() {
@@ -1262,6 +1276,7 @@ public final class Materials {
             case EVOKER_SPAWN_EGG -> EntityType.EVOKER;
             case FOX_SPAWN_EGG -> EntityType.FOX;
             case FROG_SPAWN_EGG -> EntityType.FROG;
+            case FROSTBITE_SPAWN_EGG -> EntityType.FROSTBITE;
             case GHAST_SPAWN_EGG -> EntityType.GHAST;
             case GLOW_SQUID_SPAWN_EGG -> EntityType.GLOW_SQUID;
             case GOAT_SPAWN_EGG -> EntityType.GOAT;
