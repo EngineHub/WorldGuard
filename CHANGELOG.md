@@ -1,5 +1,14 @@
 # Changelog
 
+## 7.0.22
+
+* Fixed error when Bukkit moves a player after they have disconnected.
+* Fixed poplar boats not being treated as vehicles for some flags.
+* Further improved caching to improve potential edge cases.
+* Replaced PlayerLoginEvent on Paper to prevent warnings. Requires recent Paper builds to function.
+* Fixed the `/wg report` command failing on Minecraft 26.4
+* Fixed an edge case with polygonal regions whose max edge sits on a chunk's first row.
+
 ## 7.0.21
 
 * Improved protection checks for placing cushions.
