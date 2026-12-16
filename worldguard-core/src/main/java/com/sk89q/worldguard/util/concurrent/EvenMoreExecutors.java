@@ -54,7 +54,7 @@ public final class EvenMoreExecutors {
      *
      * @param minThreads the minimum number of threads to have at a given time
      * @param maxThreads the maximum number of threads to have at a given time
-     * @param queueSize the size of the queue before new submissions are rejected
+     * @param queueSize the size of the queue before new submissions run on the calling thread
      * @param threadFormat thread name formatter
      * @return the newly created thread pool
      */
@@ -62,7 +62,11 @@ public final class EvenMoreExecutors {
         ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(
                 minThreads, maxThreads,
                 60L, TimeUnit.SECONDS,
-                new LinkedBlockingDeque<>(queueSize));
+                new LinkedBlockingDeque<>(queueSize),
+                // A full queue must not throw at the caller: submissions come from
+                // event handlers such as PlayerJoinEvent, where an uncaught
+                // RejectedExecutionException breaks the event. Run it inline instead.
+                new ThreadPoolExecutor.CallerRunsPolicy());
         threadPoolExecutor.allowCoreThreadTimeOut(true);
         if (threadFormat != null) {
             threadPoolExecutor.setThreadFactory(new ThreadFactoryBuilder().setNameFormat(threadFormat).build());
