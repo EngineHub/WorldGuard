@@ -353,6 +353,14 @@ public class EventAbstractionListener extends AbstractListener {
         Material fromType = block.getType();
         Cause cause = create(entity);
 
+        // Paper fires this when a player fills a composter, which is using it, not building
+        if (entity instanceof Player && fromType == Material.COMPOSTER && toType == Material.COMPOSTER) {
+            if (Events.fireToCancel(event, new UseBlockEvent(event, cause, block))) {
+                playDenyEffect((Player) entity, block.getLocation());
+            }
+            return;
+        }
+
         // Fire two events: one as BREAK and one as PLACE
         if (toType != Material.AIR && fromType != Material.AIR) {
             BreakBlockEvent breakDelegate = new BreakBlockEvent(event, cause, block);
