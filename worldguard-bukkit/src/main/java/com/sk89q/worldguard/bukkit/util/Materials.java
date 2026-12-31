@@ -1406,7 +1406,7 @@ public final class Materials {
         }
         return switch (material) {
             case LEVER, LECTERN, ENCHANTING_TABLE, BELL, LOOM,
-                    CARTOGRAPHY_TABLE, STONECUTTER, GRINDSTONE, VAULT -> true;
+                    CARTOGRAPHY_TABLE, STONECUTTER, GRINDSTONE, VAULT, COMPOSTER -> true;
             default -> false;
         };
     }
