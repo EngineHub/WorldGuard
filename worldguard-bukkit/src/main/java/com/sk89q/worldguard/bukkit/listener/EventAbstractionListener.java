@@ -663,7 +663,8 @@ public class EventAbstractionListener extends AbstractListener {
 
     @EventHandler(ignoreCancelled = true)
     public void onBedEnter(PlayerBedEnterEvent event) {
-        Events.fireToCancel(event, new UseBlockEvent(event, create(event.getPlayer()), event.getBed()));
+        Events.fireToCancel(event, new UseBlockEvent(event, create(event.getPlayer()), event.getBed())
+                .setAllowed(hasInteractBypass(event.getBed())));
     }
 
     @EventHandler(ignoreCancelled = true)
