@@ -33,6 +33,7 @@ import com.sk89q.worldguard.protection.flags.StateFlag;
 import com.sk89q.worldguard.util.SpongeUtil;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.Tag;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.Waterlogged;
@@ -614,7 +615,7 @@ public class WorldGuardBlockListener extends AbstractListener {
             }
         }
 
-        if (Materials.isAmethystGrowth(newType) || newType == Material.POINTED_DRIPSTONE) {
+        if (Materials.isAmethystGrowth(newType) || Tag.SPELEOTHEMS.isTagged(newType)) {
             if (wcfg.disableRockGrowth) {
                 event.setCancelled(true);
                 return;
@@ -675,7 +676,7 @@ public class WorldGuardBlockListener extends AbstractListener {
 
         WorldConfiguration wcfg = getWorldConfig(event.getBlock().getWorld());
 
-        if (event.getBlock().getType() == Material.ICE) {
+        if (event.getBlock().getType() == Material.ICE || event.getBlock().getType() == Material.BRITTLE_ICE) {
             if (wcfg.disableIceMelting) {
                 event.setCancelled(true);
                 return;
